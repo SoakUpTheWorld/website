@@ -1,0 +1,28 @@
+/*
+  ============================================================================
+  THEME — the one place to change how the site looks.
+
+  COLORS: edit any hex value below and the whole site updates.
+  FONTS:  edit src/theme/fonts.ts (two fonts only: display + body).
+  ============================================================================
+*/
+:root {
+  /* Backgrounds */
+  --color-bg: #0e3b3d;          /* page background (deep teal) */
+  --color-surface: #145052;     /* cards, panels, drawers */
+  --color-inset: #0a2d2f;       /* inputs, footer, recessed areas */
+  --color-line: #2c6b6d;        /* borders and dividers */
+
+  /* Text */
+  --color-text: #f6f8f7;        /* main text (white) */
+  --color-text-muted: #a9c6c4;  /* secondary text (soft grey-teal) */
+  --color-light-teal: #c2e6e1;  /* soft highlights, small labels */
+
+  /* Primary (gold): buttons, links, accents */
+  --color-primary: #d4af37;
+  --color-primary-hover: #e6c75f;
+  --color-on-primary: #0a2d2f;  /* text that sits on top of the primary color */
+
+  /* Feedback */
+  --color-danger: #ff9f8e;      /* error messages */
+}

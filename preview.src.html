@@ -1,0 +1,1319 @@
+<title>Soak Up the World</title>
+<meta name="description" content="Travel-inspired hand-poured candles, holiday candles from around the world, custom batches, and travel advice." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+/>
+
+<style>
+  /* Deep teal + gold palette */
+  :root {
+    --ground: #0e3b3d;
+    --surface: #145052;
+    --surface-2: #0a2d2f;
+    --ink: #f6f8f7;
+    --ink-soft: #a9c6c4;
+    --line: #2c6b6d;
+    --deep: #d4af37;
+    --deep-press: #e6c75f;
+    --on-deep: #0a2d2f;
+    --sea: #c2e6e1;
+    --brass: #d4af37;
+    --brass-soft: #e6c75f;
+    --danger: #ff9f8e;
+    --focus: #e6c75f;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+    margin: 0;
+  }
+  p { margin: 0; }
+  a { color: inherit; }
+  button { font: inherit; cursor: pointer; }
+  img { max-width: 100%; display: block; }
+
+  .mono { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .eyebrow { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .prose { max-width: 62ch; }
+  .muted { color: var(--ink-soft); }
+
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid transparent; border-radius: 999px; padding: 11px 20px;
+    font-size: 0.9rem; font-weight: 600; letter-spacing: 0.01em;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
+    white-space: nowrap; text-decoration: none;
+  }
+  .btn--primary { background: var(--deep); color: var(--on-deep); }
+  .btn--primary:hover { background: var(--deep-press); }
+  .btn--ghost { border-color: var(--deep); color: var(--deep); background: transparent; }
+  .btn--ghost:hover { background: var(--deep); color: var(--on-deep); }
+  .btn--brass { background: var(--brass); color: var(--on-deep); }
+  .btn--brass:hover { background: var(--brass-soft); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn--block { width: 100%; }
+  .btn--sm { padding: 8px 14px; font-size: 0.82rem; }
+
+  /* ---------- Header ---------- */
+  header.bar {
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--ground) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px; max-width: 1120px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+  .brand svg { width: 30px; height: 30px; flex-shrink: 0; color: var(--deep); }
+  .brand b { font-family: "Libre Caslon Text", Georgia, serif; font-weight: 400; font-size: 1.15rem; letter-spacing: 0.01em; }
+  .links { display: flex; align-items: center; gap: 22px; font-size: 0.9rem; margin-left: auto; margin-right: 8px; }
+  .links a { text-decoration: none; color: var(--ink-soft); padding: 4px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .links a:hover { color: var(--ink); }
+  .links a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--brass); }
+  .cart-btn {
+    display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--deep); color: var(--deep);
+    background: transparent; border-radius: 999px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600;
+  }
+  .cart-btn:hover { background: var(--deep); color: var(--on-deep); }
+  .cart-btn .count { background: var(--brass); color: var(--on-deep); border-radius: 999px; min-width: 18px; height: 18px; display: inline-grid; place-items: center; font-size: 0.7rem; padding: 0 4px; }
+  @media (max-width: 860px) {
+    .bar__row { flex-wrap: wrap; row-gap: 6px; }
+    .links { order: 3; width: 100%; margin: 0; overflow-x: auto; gap: 20px; padding-bottom: 2px; }
+    .cart-btn { margin-left: auto; }
+  }
+
+  /* ---------- Views ---------- */
+  .view { padding-bottom: 8px; }
+
+  /* ---------- Hero / page heads ---------- */
+  .hero { padding: 60px 0 40px; }
+  .hero h1, .pagehead h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); }
+  .hero p.lede, .pagehead p.lede { max-width: 46ch; margin-top: 18px; font-size: 1.05rem; color: var(--ink-soft); }
+  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .pagehead { padding: 52px 0 12px; }
+  .pagehead h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin-top: 10px; }
+
+  .specs { margin-top: 46px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .specs div { padding: 16px 18px 16px 0; border-right: 1px solid var(--line); }
+  .specs div:last-child { border-right: 0; padding-right: 0; }
+  .specs dt { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .specs dd { margin: 6px 0 0; font-size: 0.95rem; }
+  .specs dd .big { font-size: 1.15rem; }
+  @media (max-width: 720px) {
+    .specs { grid-template-columns: 1fr 1fr; }
+    .specs div:nth-child(2) { border-right: 0; }
+    .specs div:nth-child(1), .specs div:nth-child(2) { border-bottom: 1px solid var(--line); }
+  }
+
+  .sec { padding: 56px 0 0; }
+  .sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+  .sec__head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); }
+
+  /* ---------- Candle grid / cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 940px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+  .candle { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .candle__art {
+    position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center;
+    background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--sea) 22%, var(--surface)) 0%, var(--surface) 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  .candle__body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .candle__body h3 { font-size: 1.3rem; }
+  .candle__coord { font-size: 0.66rem; letter-spacing: 0.08em; color: var(--ink-soft); }
+  .candle__notes { font-size: 0.86rem; color: var(--ink-soft); margin-top: 2px; }
+  .candle__foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .candle__price { font-size: 0.95rem; }
+  .ph { position: absolute; left: 10px; bottom: 8px; font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* ---------- Candle vessel (open candle, stock) ---------- */
+  .vessel { --wax: #e0d3b6; position: relative; width: 58%; max-width: 150px; aspect-ratio: 3 / 4; }
+  .vessel__flame {
+    position: absolute; left: 50%; top: -7%; width: 12px; height: 26px; transform: translateX(-50%);
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(circle at 50% 68%, #fff2cf 0%, var(--brass-soft) 42%, var(--brass) 78%, transparent 100%);
+    filter: blur(0.3px); transform-origin: 50% 90%; animation: flicker 2.6s ease-in-out infinite;
+  }
+  .vessel__wick { position: absolute; left: 50%; top: 12%; width: 2px; height: 9%; background: #4a3b28; transform: translateX(-50%); }
+  .vessel__glass {
+    position: absolute; inset: 14% 0 0; border-radius: 7px 7px 10px 10px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03) 30%, rgba(0,0,0,0.05) 92%);
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden;
+  }
+  .vessel__wax {
+    position: absolute; inset: 12% 6px 8px; border-radius: 4px 4px 6px 6px; background: var(--wax);
+    box-shadow: inset 0 6px 10px rgba(0,0,0,0.14), inset 0 -18px 22px rgba(0,0,0,0.10);
+  }
+  .vessel__wax::before { content: ""; position: absolute; left: 12%; right: 12%; top: -5px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--wax) 78%, #000); }
+  @keyframes flicker {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    45% { transform: translateX(-50%) scale(0.94, 1.05); opacity: 0.9; }
+    70% { transform: translateX(-52%) scale(1.03, 0.97); opacity: 0.96; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vessel__flame { animation: none; } }
+
+  /* ---------- Lidded jar with label (holiday placeholders) ---------- */
+  .jar { --wax: #e0d3b6; position: relative; width: 58%; max-width: 190px; aspect-ratio: 4 / 5; }
+  .jar__lid {
+    position: absolute; left: -3%; right: -3%; top: 0; height: 17%; border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(180deg, #8d9593 0%, #5d6563 55%, #747c7a 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25); z-index: 2;
+  }
+  .jar__glass {
+    position: absolute; left: 0; right: 0; top: 14%; bottom: 0; border-radius: 6px 6px 10px 10px; overflow: hidden;
+    background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.03) 30%, rgba(0,0,0,0.06) 92%);
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  }
+  .jar__wax { position: absolute; inset: 6px 5px 6px; border-radius: 4px 4px 7px 7px; background: var(--wax); box-shadow: inset 0 6px 10px rgba(0,0,0,0.14), inset 0 -18px 22px rgba(0,0,0,0.10); }
+  .jar__label { position: absolute; left: 50%; top: 38%; width: 86%; transform: translateX(-50%); z-index: 3; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.25); background: #fff; }
+
+  /* ---------- Teaser row ---------- */
+  .teasers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 860px) { .teasers { grid-template-columns: 1fr; } }
+  .teaser { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; }
+  .teaser:hover { border-color: var(--deep); }
+  .teaser__media { aspect-ratio: 16 / 9; background: var(--surface-2); border-bottom: 1px solid var(--line); overflow: hidden; display: grid; }
+  .teaser__media img.cover { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .teaser__mini { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; background: var(--surface-2); }
+  .teaser__mini img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+  .teaser__body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .teaser__body h3 { font-size: 1.25rem; }
+  .teaser__body p { font-size: 0.88rem; color: var(--ink-soft); }
+  .teaser__go { margin-top: auto; padding-top: 8px; font-size: 0.85rem; font-weight: 600; color: var(--deep); }
+  .teaser__stat { display: grid; place-content: center; text-align: left; padding: 22px; background: var(--deep); color: var(--on-deep); }
+  .teaser__stat b { font-family: "Libre Caslon Text", Georgia, serif; font-weight: 400; font-size: 3.2rem; line-height: 1; }
+  .teaser__stat span { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
+
+  /* ---------- Custom band ---------- */
+  .band { margin-top: 24px; background: var(--deep); color: var(--on-deep); border-radius: 18px; padding: 40px; }
+  .band h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); color: var(--on-deep); }
+  .band p { max-width: 54ch; margin-top: 10px; color: color-mix(in srgb, var(--on-deep) 82%, var(--deep)); }
+  .band__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+  @media (max-width: 720px) { .band { padding: 28px; } .band__steps { grid-template-columns: 1fr; } }
+  .band__steps div { background: color-mix(in srgb, var(--on-deep) 10%, var(--deep)); border-radius: 10px; padding: 14px 16px; }
+  .band__steps b { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .band__steps span { font-size: 0.9rem; color: color-mix(in srgb, var(--on-deep) 85%, var(--deep)); }
+
+  /* ---------- About ---------- */
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 24px; } }
+  .about p + p { margin-top: 14px; }
+  .facts { border-top: 1px solid var(--line); }
+  .facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  .facts dd { margin: 0; text-align: right; font-size: 0.95rem; }
+  .facts dd .big { font-family: "Libre Caslon Text", Georgia, serif; font-size: 1.7rem; line-height: 1; }
+
+  /* ---------- Gallery (batches) ---------- */
+  .gallery { display: grid; grid-template-columns: 1fr 1.9fr; gap: 16px; align-items: stretch; }
+  @media (max-width: 760px) { .gallery { grid-template-columns: 1fr; } }
+  .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .gallery img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+  .gallery figcaption { padding: 10px 14px; font-size: 0.8rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 28px; } }
+  .ticks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  .ticks li { padding-left: 22px; position: relative; font-size: 0.94rem; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 2px; background: var(--brass); }
+
+  /* ---------- Footer ---------- */
+  footer.foot { margin-top: 64px; border-top: 1px solid var(--line); background: var(--surface-2); }
+  .foot__row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; padding: 44px 24px; }
+  @media (max-width: 720px) { .foot__row { grid-template-columns: 1fr; gap: 20px; } }
+  .foot h4 { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 10px; }
+  .foot ul { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; color: var(--ink-soft); display: grid; gap: 6px; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--ink); }
+  .foot__base { border-top: 1px solid var(--line); padding: 16px; text-align: center; font-size: 0.75rem; color: var(--ink-soft); }
+
+  /* ---------- Overlay / drawers ---------- */
+  .scrim { position: fixed; inset: 0; background: rgba(8, 16, 15, 0.42); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 40; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .panel { position: fixed; z-index: 50; background: var(--surface); display: flex; flex-direction: column; transition: transform 0.24s ease; }
+  .panel--right { top: 0; right: 0; height: 100%; width: min(440px, 100%); border-left: 1px solid var(--line); transform: translateX(102%); }
+  .panel--right.open { transform: translateX(0); }
+  .panel--sheet { left: 0; right: 0; bottom: 0; max-height: 92vh; border-radius: 16px 16px 0 0; border-top: 1px solid var(--line); transform: translateY(102%); margin: 0 auto; max-width: 720px; }
+  .panel--sheet.open { transform: translateY(0); }
+  @media (min-width: 721px) {
+    .panel--sheet { top: 50%; bottom: auto; left: 50%; transform: translate(-50%, -46%) scale(0.98); opacity: 0; border-radius: 16px; border: 1px solid var(--line); max-height: 88vh; }
+    .panel--sheet.open { transform: translate(-50%, -50%); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .panel, .scrim { transition: none; } }
+  .panel__head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+  .panel__head h3 { font-size: 1.3rem; }
+  .panel__body { padding: 20px; overflow-y: auto; flex: 1; }
+  .panel__foot { padding: 16px 20px; border-top: 1px solid var(--line); flex-shrink: 0; background: var(--surface); }
+  .x { border: 0; background: transparent; color: var(--ink-soft); font-size: 1.5rem; line-height: 1; padding: 4px 8px; }
+  .x:hover { color: var(--ink); }
+
+  /* ---------- Form controls ---------- */
+  label.lbl, .lbl { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; }
+  .hint { font-size: 0.76rem; color: var(--ink-soft); font-weight: 400; margin-bottom: 8px; }
+  .inp {
+    width: 100%; border: 1px solid var(--line); background: var(--ground); color: var(--ink);
+    border-radius: 9px; padding: 9px 11px; font: inherit; font-size: 0.9rem;
+  }
+  .inp:focus-visible { border-color: var(--focus); outline-offset: 0; }
+  textarea.inp { resize: vertical; min-height: 74px; }
+  .field { margin-bottom: 18px; }
+  .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .form-card h2 { font-size: 1.6rem; margin-bottom: 4px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 18px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } .form-card { padding: 18px; } }
+  .req { color: var(--brass); }
+  .form-out { margin-top: 16px; }
+  .form-out .err { color: var(--danger); font-size: 0.85rem; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 7px; }
+  .swatch { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--ground); color: var(--ink); border-radius: 999px; padding: 5px 11px 5px 6px; font-size: 0.78rem; }
+  .swatch[aria-pressed="true"] { border-color: var(--deep); background: var(--deep); color: var(--on-deep); }
+  .swatch i { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); display: block; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { border: 1px solid var(--line); background: var(--ground); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; }
+  .chip[aria-pressed="true"] { border-color: var(--brass); background: var(--brass); color: var(--on-deep); }
+  .chip:disabled { opacity: 0.35; cursor: not-allowed; }
+  .chip--tag { display: inline-flex; align-items: center; gap: 8px; border-color: var(--deep); background: var(--deep); color: var(--on-deep); padding: 6px 8px 6px 12px; }
+  .chip--tag button { border: 0; background: transparent; color: inherit; font-size: 1rem; line-height: 1; padding: 0 2px; }
+  .chip-group { margin-bottom: 12px; }
+  .chip-group > span { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 6px; }
+
+  .opt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt { text-align: left; border: 1px solid var(--line); background: var(--ground); color: var(--ink); border-radius: 11px; padding: 12px; }
+  .opt[aria-pressed="true"] { border-color: var(--deep); box-shadow: inset 0 0 0 1px var(--deep); }
+  .opt:disabled { opacity: 0.4; cursor: not-allowed; }
+  .opt b { display: block; font-size: 0.9rem; }
+  .opt small { color: var(--ink-soft); font-size: 0.76rem; }
+
+  .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--ground); }
+  .stepper button { border: 0; background: transparent; color: var(--ink-soft); font-size: 1.1rem; line-height: 1; padding: 6px 13px; }
+  .stepper button:hover { color: var(--ink); }
+  .stepper span { min-width: 30px; text-align: center; font-size: 0.9rem; }
+
+  /* ---------- Destination combobox ---------- */
+  .combo { position: relative; }
+  .listbox { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,0.14); max-height: 240px; overflow-y: auto; }
+  .listbox li { padding: 9px 10px; border-radius: 7px; font-size: 0.9rem; cursor: pointer; }
+  .listbox li[aria-selected="true"], .listbox li:hover { background: var(--surface-2); }
+  .listbox li.none { color: var(--ink-soft); cursor: default; }
+  .listbox li small { color: var(--ink-soft); display: block; font-size: 0.74rem; }
+  .selected-dests { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; min-height: 8px; }
+  .been { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .been span { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; background: var(--surface); }
+
+  /* ---------- Cart lines ---------- */
+  .line { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .line__art { width: 58px; height: 58px; border-radius: 8px; flex-shrink: 0; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); }
+  .line__art i { width: 26px; height: 34px; border-radius: 3px 3px 4px 4px; display: block; box-shadow: inset 0 3px 5px rgba(0,0,0,0.15); }
+  .line__main { flex: 1; min-width: 0; }
+  .line__main b { font-size: 0.92rem; }
+  .line__tag { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+  .line__desc { font-size: 0.78rem; color: var(--ink-soft); margin: 3px 0 8px; }
+  .line__ctl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .link-btn { border: 0; background: transparent; color: var(--ink-soft); text-decoration: underline; font-size: 0.76rem; padding: 0; }
+  .link-btn:hover { color: var(--danger); }
+  .total-row { display: flex; align-items: baseline; justify-content: space-between; margin: 14px 0 4px; }
+  .total-row .amt { font-family: "Libre Caslon Text", Georgia, serif; font-size: 1.5rem; }
+  .note-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 0.82rem; color: var(--ink-soft); }
+  .empty { text-align: center; padding: 40px 12px; color: var(--ink-soft); }
+  .radio-row { display: flex; gap: 8px; }
+  .radio-row label { flex: 1; border: 1px solid var(--line); border-radius: 9px; padding: 9px; text-align: center; font-size: 0.82rem; background: var(--ground); }
+  .radio-row label:has(input:checked) { border-color: var(--deep); background: var(--deep); color: var(--on-deep); }
+  .radio-row input { position: absolute; opacity: 0; pointer-events: none; }
+  .order-summary { white-space: pre-wrap; font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 0.74rem; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; max-height: 220px; overflow: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+</style>
+
+<header class="bar">
+  <div class="bar__row">
+    <a class="brand" href="#/" aria-label="Soak Up the World, home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.4" />
+        <path d="M12 6.5l2.3 4.1L12 17.5 9.7 10.6 12 6.5z" fill="currentColor" />
+      </svg>
+      <b>Soak Up the World</b>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#/" data-route="home">Candles</a>
+      <a href="#/holiday" data-route="holiday">Holiday</a>
+      <a href="#/batches" data-route="batches">Custom batches</a>
+      <a href="#/travel" data-route="travel">Travel advice</a>
+      <a href="#/about" data-route="about">About</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-haspopup="dialog" hidden>
+      Order <span class="count" id="cartCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============================ HOME ============================ -->
+  <div class="view" data-view="home">
+    <section class="hero">
+      <p class="eyebrow">SOTW &middot; Candles</p>
+      <h1>Bring the coastline&nbsp;home.</h1>
+      <p class="lede">
+        Small-batch candles poured in a paraffin&nbsp;/&nbsp;soy blend and named for the
+        headlands, islands and rain-soaked afternoons that stay with you.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="#/" data-scroll="collection">Shop the collection</a>
+        <button class="btn btn--ghost" id="openCustomTop">Build a custom candle</button>
+      </div>
+      <dl class="specs">
+        <div><dt>Wax</dt><dd>Paraffin&nbsp;/&nbsp;soy blend</dd></div>
+        <div><dt>8&nbsp;oz burn</dt><dd><span class="big mono">60+</span> hours</dd></div>
+        <div><dt>12&nbsp;oz burn</dt><dd><span class="big mono">80+</span> hours</dd></div>
+        <div><dt>Fulfilment</dt><dd>Local pick-up &amp; delivery only</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec" id="collection">
+      <div class="sec__head">
+        <h2>The collection</h2>
+        <span class="mono muted" style="font-size:0.72rem">4 places &middot; 12&nbsp;oz &middot; $20</span>
+      </div>
+      <div class="grid" id="candleGrid"></div>
+      <p class="hint" style="margin-top:14px">
+        Every stock candle can be renamed, poured in a different wax colour, and carry
+        your own label image &mdash; set that when you customise.
+      </p>
+    </section>
+
+    <section class="sec" id="custom">
+      <div class="band">
+        <p class="eyebrow" style="color:color-mix(in srgb, var(--on-deep) 75%, var(--deep))">Made to order</p>
+        <h2 style="margin-top:8px">Build your own</h2>
+        <p>
+          Layer up to three scents, choose a wax colour, a container and a size. Good for
+          gifts or bottling one specific trip. We confirm the details and the price by
+          email before anything is poured.
+        </p>
+        <div class="band__steps">
+          <div><b>Scent</b><span>Up to three notes from the library.</span></div>
+          <div><b>Look</b><span>Wax colour and a container.</span></div>
+          <div><b>Size</b><span>8&nbsp;oz or 12&nbsp;oz, then we reach out.</span></div>
+        </div>
+        <button class="btn btn--brass" id="openCustom">Start a custom candle</button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec__head"><h2>More from SOTW</h2></div>
+      <div class="teasers">
+        <a class="teaser" href="#/holiday">
+          <div class="teaser__mini">
+            <img src="__IMG_bratapfel__" alt="" />
+            <img src="__IMG_snowfall__" alt="" />
+            <img src="__IMG_viennese__" alt="" />
+            <img src="__IMG_tree__" alt="" />
+          </div>
+          <div class="teaser__body">
+            <p class="eyebrow">8&nbsp;oz &middot; seasonal</p>
+            <h3>Holiday Around the World</h3>
+            <p>Four candles, four traditions: a German Christmas market, a Swedish festival of lights, an Austrian cookie tin and Europe&rsquo;s first decorated tree.</p>
+            <span class="teaser__go">See the holiday candles &rarr;</span>
+          </div>
+        </a>
+        <a class="teaser" href="#/batches">
+          <div class="teaser__media"><img class="cover" src="__IMG_mia2__" alt="Three purple and cream candle jars with custom Mia Bella labels beside a rose-gold tin" /></div>
+          <div class="teaser__body">
+            <p class="eyebrow">Showers &middot; weddings &middot; favors</p>
+            <h3>Custom batches</h3>
+            <p>Your name, your scents, your colors &mdash; poured in a batch for the day you&rsquo;re planning.</p>
+            <span class="teaser__go">Plan a batch &rarr;</span>
+          </div>
+        </a>
+        <a class="teaser" href="#/travel">
+          <div class="teaser__stat"><b>30+</b><span>countries visited</span></div>
+          <div class="teaser__body">
+            <p class="eyebrow">Itineraries</p>
+            <h3>Travel advice</h3>
+            <p>Heading somewhere we&rsquo;ve been? Tell us where and we&rsquo;ll help you plan it.</p>
+            <span class="teaser__go">Ask us about a trip &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="about">
+        <div>
+          <p class="eyebrow">Our story</p>
+          <h2 style="margin-top:10px;font-size:clamp(1.7rem,3.5vw,2.3rem)">Candles that remember the trip.</h2>
+          <div class="prose muted" style="margin-top:16px">
+            <p>Soak Up the World started with a simple idea: the places that change you are usually the ones where you slowed down. We&rsquo;ve been to more than 30 countries, and every candle is our attempt to bottle a little of one of them.</p>
+          </div>
+          <a class="btn btn--ghost" style="margin-top:20px" href="#/about">About us</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Countries visited</dt><dd><span class="big mono">30+</span></dd></div>
+          <div><dt>Poured</dt><dd>Small batches, by hand</dd></div>
+          <div><dt>Wax</dt><dd>Paraffin&nbsp;/&nbsp;soy blend</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================ HOLIDAY ============================ -->
+  <div class="view" data-view="holiday" hidden>
+    <section class="pagehead">
+      <p class="eyebrow">Seasonal &middot; 8&nbsp;oz jars</p>
+      <h1>Holiday Around the World</h1>
+      <p class="lede">
+        Every winter, somewhere, someone is lighting something. These four 8&nbsp;oz candles
+        carry the scent of a holiday tradition from a different corner of Europe.
+      </p>
+    </section>
+    <section class="sec" style="padding-top:28px">
+      <div class="grid" id="holidayGrid"></div>
+      <p class="hint" style="margin-top:14px">
+        Photos shown are placeholders &mdash; the real jars are coming soon. Labels are the actual labels.
+        8&nbsp;oz &middot; 60+ hours &middot; paraffin&nbsp;/&nbsp;soy blend.
+      </p>
+    </section>
+  </div>
+
+  <!-- ============================ BATCHES ============================ -->
+  <div class="view" data-view="batches" hidden>
+    <section class="pagehead">
+      <p class="eyebrow">Showers &middot; weddings &middot; parties &middot; gifts</p>
+      <h1>Custom batches</h1>
+      <p class="lede">
+        Planning something with a guest list? We pour candles in a batch with your name,
+        your scents and your colors, so the favor feels like it belongs to the day.
+      </p>
+    </section>
+
+    <section class="sec" style="padding-top:28px">
+      <div class="gallery">
+        <figure>
+          <img src="__IMG_mia1__" alt="A purple Mia Bella candle in a glass jar with a silver lid and a white label with an elephant holding a heart balloon" />
+          <figcaption>Mia Bella &mdash; Sea Minerals &amp; White Tea</figcaption>
+        </figure>
+        <figure>
+          <img src="__IMG_mia2__" alt="Three Mia Bella candles in jars, purple, lavender and cream, next to a rose-gold unscented tin" />
+          <figcaption>Baby shower favors for Mia: three scents, three colors, one rose-gold unscented tin &mdash; all with a custom label.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="split">
+        <div>
+          <h2 style="font-size:clamp(1.7rem,3.5vw,2.3rem)">Made for the occasion</h2>
+          <ul class="ticks">
+            <li><b>Your label.</b> A name, a message, a little artwork &mdash; like the elephant and balloon on Mia&rsquo;s.</li>
+            <li><b>Your scents and colors.</b> Match the theme, or give each guest a choice.</li>
+            <li><b>Jars or tins.</b> Glass jars with lids, or a travel tin for something that goes in a bag.</li>
+            <li><b>Local pick-up or delivery.</b> Tell us your date and we&rsquo;ll work back from it.</li>
+          </ul>
+          <p class="muted" style="margin-top:18px;max-width:46ch;font-size:0.92rem">
+            Send the form with your quantity and date and we&rsquo;ll reply with a quote and the
+            next steps &mdash; nothing is ordered until we confirm together.
+          </p>
+        </div>
+
+        <form class="form-card" id="batchForm" novalidate>
+          <h2>Tell us about your batch</h2>
+          <p class="hint" style="margin:0">Fields marked <span class="req">*</span> are required.</p>
+          <div class="form-grid">
+            <div class="field"><label class="lbl" for="b-name">Your name <span class="req">*</span></label><input class="inp" id="b-name" autocomplete="name" required /></div>
+            <div class="field"><label class="lbl" for="b-email">Email <span class="req">*</span></label><input class="inp" id="b-email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label class="lbl" for="b-phone">Phone</label><input class="inp" id="b-phone" type="tel" autocomplete="tel" /></div>
+            <div class="field">
+              <label class="lbl" for="b-occasion">Occasion</label>
+              <select class="inp" id="b-occasion">
+                <option>Baby shower</option><option>Wedding</option><option>Bridal shower</option>
+                <option>Birthday</option><option>Corporate / client gifts</option><option>Holiday gifts</option><option>Something else</option>
+              </select>
+            </div>
+            <div class="field"><label class="lbl" for="b-date">Event date</label><input class="inp" id="b-date" type="date" /></div>
+            <div class="field"><label class="lbl" for="b-qty">How many candles? <span class="req">*</span></label><input class="inp" id="b-qty" type="number" min="1" inputmode="numeric" required /></div>
+            <div class="field full">
+              <label class="lbl" for="b-vessel">Container</label>
+              <select class="inp" id="b-vessel">
+                <option>Glass jar &mdash; 8 oz</option><option>Glass jar &mdash; 12 oz</option><option>Travel tin</option><option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field full"><label class="lbl" for="b-scents">Scents and colors</label><textarea class="inp" id="b-scents" placeholder="e.g. lavender and sea minerals, soft purples and cream"></textarea></div>
+            <div class="field full"><label class="lbl" for="b-label">Label wording and artwork</label><textarea class="inp" id="b-label" placeholder="e.g. &ldquo;a little candle for a big blessing&rdquo;, baby&rsquo;s name, a small elephant"></textarea></div>
+            <div class="field full"><label class="lbl" for="b-notes">Anything else?</label><textarea class="inp" id="b-notes"></textarea></div>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Send batch request</button>
+          <div class="form-out" id="batchOut" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================ TRAVEL ============================ -->
+  <div class="view" data-view="travel" hidden>
+    <section class="pagehead">
+      <p class="eyebrow">Itineraries &middot; recommendations</p>
+      <h1>Travel advice</h1>
+      <p class="lede">
+        We&rsquo;ve been to more than 30 countries, and planning the itinerary is half the fun.
+        Tell us where you&rsquo;re headed and we&rsquo;ll share what we&rsquo;d do, where we&rsquo;d eat, and what to skip.
+      </p>
+    </section>
+
+    <section class="sec" style="padding-top:28px">
+      <div class="split">
+        <div>
+          <h2 style="font-size:clamp(1.7rem,3.5vw,2.3rem)">Places we&rsquo;ve been</h2>
+          <p class="muted" style="margin-top:10px;max-width:46ch;font-size:0.94rem">
+            A few of the places we know best. Start typing a country or city in the form to
+            search; if it&rsquo;s not on the list yet, ask anyway.
+          </p>
+          <div class="been" id="beenList"></div>
+          <p class="hint" style="margin-top:12px">More destinations are being added.</p>
+          <ul class="ticks" style="margin-top:24px">
+            <li>Day-by-day itineraries that fit how you like to travel</li>
+            <li>Where to stay, eat, and spend a slow morning</li>
+            <li>What&rsquo;s worth the line and what isn&rsquo;t</li>
+          </ul>
+        </div>
+
+        <form class="form-card" id="travelForm" novalidate>
+          <h2>Ask us about a trip</h2>
+          <p class="hint" style="margin:0">Fields marked <span class="req">*</span> are required.</p>
+          <div class="form-grid">
+            <div class="field full">
+              <label class="lbl" for="t-dest">Where are you going? <span class="req">*</span></label>
+              <div class="combo">
+                <input class="inp" id="t-dest" role="combobox" aria-expanded="false" aria-controls="t-list" aria-autocomplete="list" autocomplete="off" placeholder="Search a country or city" />
+                <ul class="listbox" id="t-list" role="listbox" hidden></ul>
+              </div>
+              <div class="selected-dests" id="t-chips" aria-live="polite"></div>
+            </div>
+            <div class="field"><label class="lbl" for="t-name">Your name <span class="req">*</span></label><input class="inp" id="t-name" autocomplete="name" required /></div>
+            <div class="field"><label class="lbl" for="t-email">Email <span class="req">*</span></label><input class="inp" id="t-email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label class="lbl" for="t-when">When are you going?</label><input class="inp" id="t-when" placeholder="e.g. late May, 10 days" /></div>
+            <div class="field"><label class="lbl" for="t-who">Who&rsquo;s traveling?</label><input class="inp" id="t-who" placeholder="e.g. 2 adults, 1 teen" /></div>
+            <div class="field full">
+              <span class="lbl">What matters most?</span>
+              <div class="chips" id="t-interests"></div>
+            </div>
+            <div class="field full"><label class="lbl" for="t-notes">Tell us about the trip</label><textarea class="inp" id="t-notes" placeholder="What you&rsquo;ve already booked, what you&rsquo;re unsure about, what a perfect day looks like"></textarea></div>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Send travel question</button>
+          <div class="form-out" id="travelOut" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================ ABOUT ============================ -->
+  <div class="view" data-view="about" hidden>
+    <section class="pagehead">
+      <p class="eyebrow">About us</p>
+      <h1>Soak up the world, one room at a time.</h1>
+    </section>
+    <section class="sec" style="padding-top:28px">
+      <div class="about">
+        <div class="prose">
+          <p>Soak Up the World started with a simple idea: the places that change you are usually the ones where you slowed down. A headland in the rain, a market in December, a kitchen that smelled like something baking.</p>
+          <p>We&rsquo;ve been to more than 30 countries, and we keep coming home wanting to hold on to a little of each. So we pour candles. Each one is named for a place or a tradition, and built around the scents that belong to it &mdash; Moss, Sea and Beachwood for the Dingle Peninsula; Apple, Maple and Walnut for a German Christmas market.</p>
+          <p>Everything is hand-poured in small batches in a paraffin&nbsp;/&nbsp;soy blend. An 8&nbsp;oz candle burns for 60+ hours, a 12&nbsp;oz for 80+. We offer local pick-up and delivery only, so every order is confirmed with a real conversation.</p>
+          <p>Beyond candles, we make custom batches for showers, weddings and parties, and we love helping friends plan their own trips &mdash; itineraries are something of a hobby.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+            <a class="btn btn--primary" href="#/">Shop the candles</a>
+            <a class="btn btn--ghost" href="#/travel">Ask about a trip</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Countries visited</dt><dd><span class="big mono">30+</span></dd></div>
+          <div><dt>Poured</dt><dd>Small batches, by hand</dd></div>
+          <div><dt>Wax</dt><dd>Paraffin&nbsp;/&nbsp;soy blend</dd></div>
+          <div><dt>8&nbsp;oz / 12&nbsp;oz burn</dt><dd><span class="mono">60+ / 80+</span> hours</dd></div>
+          <div><dt>Fulfilment</dt><dd>Local pick-up &amp; delivery</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row" style="padding-left:0;padding-right:0">
+    <div>
+      <b style="font-family:'Libre Caslon Text',Georgia,serif;font-size:1.15rem">Soak Up the World</b>
+      <p class="muted" style="max-width:32ch;font-size:0.9rem;margin-top:8px">Travel-inspired candles, hand-poured in small batches.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#/">Candles</a></li>
+        <li><a href="#/holiday">Holiday Around the World</a></li>
+        <li><a href="#/batches">Custom batches</a></li>
+        <li><a href="#/travel">Travel advice</a></li>
+        <li><a href="#/about">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Details</h4>
+      <ul>
+        <li>Paraffin&nbsp;/&nbsp;soy blend</li>
+        <li>Local pick-up &amp; delivery only</li>
+        <li>Orders confirmed by email &mdash; no online payment</li>
+        <li><a href="mailto:soakuptheworld@yahoo.com">soakuptheworld@yahoo.com</a></li>
+        <li>www.SoakUpTheWorld.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__base">&copy; <span id="yr"></span> Soak Up the World &middot; Travel more, slowly.</div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="panel panel--sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="panel__head">
+    <h3 id="sheetTitle">Customise</h3>
+    <button class="x" data-close aria-label="Close">&times;</button>
+  </div>
+  <div class="panel__body" id="sheetBody"></div>
+  <div class="panel__foot" id="sheetFoot"></div>
+</div>
+
+<div class="panel panel--right" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="panel__head">
+    <h3 id="cartTitle">Your order</h3>
+    <button class="x" data-close aria-label="Close">&times;</button>
+  </div>
+  <div class="panel__body" id="cartBody"></div>
+  <div class="panel__foot" id="cartFoot"></div>
+</div>
+
+<script>
+  "use strict";
+
+  /* ----------------------------- Data ----------------------------- */
+  const EMAIL = "soakuptheworld@yahoo.com";
+
+  const IMG = {
+    bratapfel: "__IMG_bratapfel__",
+    snowfall: "__IMG_snowfall__",
+    viennese: "__IMG_viennese__",
+    tree: "__IMG_tree__",
+  };
+
+  const STOCK = [
+    { slug: "dingle-peninsula", name: "Dingle Peninsula", place: "County Kerry, Ireland", coord: "52.14° N · 10.27° W", notes: ["Moss", "Sea", "Beachwood"], color: "Green",
+      blurb: "Green cliffs dropping into a cold Atlantic, salt on the wind, and the smell of rain that never quite leaves." },
+    { slug: "costa-rica", name: "Costa Rica", place: "Central America", coord: "9.75° N · 83.75° W", notes: ["Passionfruit", "Pineapple", "Rain"], color: "Golden Yellow",
+      blurb: "Warm afternoons in the rainforest, ripe fruit on the table, and a downpour that clears in ten minutes." },
+    { slug: "skye", name: "Skye", place: "Inner Hebrides, Scotland", coord: "57.27° N · 6.22° W", notes: ["Whiskey", "Fire", "Cedarwood"], color: "Golden Brown",
+      blurb: "A dram by the fire after a long walk in the hills, with woodsmoke and cedar hanging in the air." },
+    { slug: "depot-bay", name: "Depot Bay", place: "Oregon Coast, USA", coord: "44.81° N · 124.06° W", notes: ["Fraser Fir", "Sea", "Beachwood"], color: "Deep Green",
+      blurb: "Fir trees meeting the sea, fog rolling over the harbour, and driftwood bleached smooth on the sand." },
+  ];
+
+  /* Holiday candles: 8 oz jars. Price and wax colours are placeholders until confirmed. */
+  const HOLIDAY_PRICE = 16;
+  const HOLIDAY = [
+    { slug: "bratapfel", name: "Bratapfel at the Market", country: "Germany", notes: ["Apple", "Maple", "Walnut", "Fire"],
+      story: "Inspired by Bratapfel, a baked apple dessert found at Christkindlesmarkts in Germany.",
+      wax: "Cranberry", hex: "#8e2b3a", label: IMG.bratapfel },
+    { slug: "first-snowfall", name: "First Snowfall", country: "Sweden", notes: ["Amber", "Oakmoss", "Nordic Night"],
+      story: "Inspired by the festival of lights celebration held in early winter in St. Lucia, Sweden.",
+      wax: "Winter Blue", hex: "#6f8fcf", label: IMG.snowfall },
+    { slug: "viennese-cookie", name: "Viennese Cookie", country: "Austria", notes: ["Vanilla", "Snickerdoodle"],
+      story: "Inspired by Vanillekipferl, a traditional Austrian crescent cookie baked for the holidays.",
+      wax: "Vanilla Cream", hex: "#efe4cf", label: IMG.viennese },
+    { slug: "the-first-tree", name: "The First Tree", country: "France", notes: ["Fraser Fir", "Alpine Balsam"],
+      story: "Inspired by Europe’s earliest decorated tree in 1605 from Strasbourg, France.",
+      wax: "Evergreen", hex: "#2e6a46", label: IMG.tree },
+  ];
+
+  const COLORS = [
+    { name: "Natural / Uncoloured", hex: "#efe4cf" }, { name: "Cream", hex: "#e7d9bd" }, { name: "Sand", hex: "#d8c4a0" },
+    { name: "Golden Yellow", hex: "#e0a92e" }, { name: "Golden Brown", hex: "#a9743b" }, { name: "Terracotta", hex: "#c06a4a" },
+    { name: "Rust", hex: "#a5462b" }, { name: "Green", hex: "#3f6f4f" }, { name: "Sage", hex: "#9caf88" },
+    { name: "Deep Green", hex: "#274733" }, { name: "Ocean Teal", hex: "#2f6d6a" }, { name: "Dusty Blue", hex: "#6d8ea8" },
+    { name: "Plum", hex: "#6b4a63" }, { name: "Charcoal", hex: "#3a3a3a" },
+  ];
+  const colorHex = (n) => (COLORS.find((c) => c.name === n) || {}).hex || "#e0d3b6";
+  const itemHex = (i) => i.hex || colorHex(i.color);
+
+  const SCENTS = [
+    ["Earthy", ["Moss", "Oakmoss"]],
+    ["Woodsy", ["Fraser Fir", "Cedarwood", "Teakwood", "Sandalwood", "Palo Santo", "Beachwood"]],
+    ["Fresh", ["Sea", "Ocean Air", "Rain", "Eucalyptus"]],
+    ["Herbal", ["Rosemary", "Lavender"]],
+    ["Citrus", ["Bergamot", "Citrus Grove"]],
+    ["Fruity", ["Passionfruit", "Pineapple", "Fig"]],
+    ["Warm & sweet", ["Coconut", "Vanilla", "Amber", "Tobacco Leaf", "Leather", "Whiskey", "Espresso"]],
+    ["Smoky & floral", ["Fire", "Jasmine"]],
+  ];
+  const MAX_SCENTS = 3;
+
+  const CONTAINERS = [
+    { id: "glass-tumbler", name: "Classic Glass Tumbler", desc: "Clear straight-sided glass.", sizes: ["8oz", "12oz"], add: 0 },
+    { id: "amber-jar", name: "Amber Apothecary Jar", desc: "Warm amber glass, matte lid.", sizes: ["8oz", "12oz"], add: 2 },
+    { id: "ceramic-vessel", name: "Matte Ceramic Vessel", desc: "Stoneware you keep after.", sizes: ["8oz", "12oz"], add: 4 },
+    { id: "travel-tin", name: "Travel Tin", desc: "Screw-top, goes in the bag.", sizes: ["8oz"], add: 0 },
+  ];
+  const container = (id) => CONTAINERS.find((c) => c.id === id);
+
+  const BASE = { "8oz": 16, "12oz": 20 };
+  const BURN = { "8oz": "60+ hrs", "12oz": "80+ hrs" };
+  const customPrice = (size, cid) => BASE[size] + (container(cid) ? container(cid).add : 0);
+
+  /* Places we have been. More to come. */
+  const DESTS = ["Venice, Italy", "Auckland, New Zealand", "La Fortuna, Costa Rica"];
+  const INTERESTS = ["Food & drink", "History & culture", "Hiking & outdoors", "Slow & relaxing", "Family-friendly", "Nightlife", "Hidden gems"];
+
+  const money = (n) => "$" + (Math.round(n * 100) / 100).toString().replace(/\.0$/, "");
+  const uid = () => Math.random().toString(36).slice(2, 9);
+
+  /* ----------------------------- State ----------------------------- */
+  const KEY = "sotw-preview-cart-v2";
+  let cart = [];
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) cart = JSON.parse(raw) || [];
+  } catch (e) { /* storage unavailable */ }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* ignore */ } }
+  const cartCount = () => cart.reduce((n, i) => n + i.qty, 0);
+  const cartTotal = () => cart.reduce((n, i) => n + i.qty * i.unit, 0);
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const scrim = $("#scrim");
+  const sheet = $("#sheet");
+  const cartEl = $("#cart");
+  let lastFocus = null;
+  $("#yr").textContent = new Date().getFullYear();
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+  const escapeAttr = escapeHTML;
+
+  /* ----------------------------- Routing ----------------------------- */
+  const ROUTES = ["home", "holiday", "batches", "travel", "about"];
+  let pendingScroll = null;
+
+  function currentRoute() {
+    const h = location.hash.replace(/^#\/?/, "");
+    return ROUTES.includes(h) ? h : "home";
+  }
+  function applyRoute() {
+    const r = currentRoute();
+    $$("[data-view]").forEach((v) => { v.hidden = v.dataset.view !== r; });
+    $$("[data-route]").forEach((a) => {
+      if (a.dataset.route === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (pendingScroll) {
+      const el = document.getElementById(pendingScroll);
+      pendingScroll = null;
+      if (el) { el.scrollIntoView(); return; }
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", applyRoute);
+
+  document.addEventListener("click", (e) => {
+    const sc = e.target.closest("[data-scroll]");
+    if (sc) {
+      e.preventDefault();
+      pendingScroll = sc.dataset.scroll;
+      if (currentRoute() === "home") applyRoute(); else location.hash = "#/";
+      return;
+    }
+    const stock = e.target.closest("[data-stock]");
+    if (stock) { openStock(stock.dataset.stock); return; }
+    const hol = e.target.closest("[data-holiday]");
+    if (hol) { openHoliday(hol.dataset.holiday); return; }
+  });
+
+  /* ----------------------------- Product art ----------------------------- */
+  function vesselHTML(hex) {
+    return '<div class="vessel" style="--wax:' + hex + '"><span class="vessel__flame"></span><span class="vessel__wick"></span>' +
+      '<span class="vessel__glass"><span class="vessel__wax"></span></span></div>';
+  }
+  function jarHTML(hex, label, alt) {
+    return '<div class="jar" style="--wax:' + hex + '"><span class="jar__lid"></span>' +
+      '<span class="jar__glass"><span class="jar__wax"></span></span>' +
+      '<img class="jar__label" src="' + label + '" alt="' + escapeAttr(alt || "") + '" /></div>';
+  }
+
+  function renderGrid() {
+    $("#candleGrid").innerHTML = STOCK.map((c) => (
+      '<article class="candle"><div class="candle__art">' + vesselHTML(colorHex(c.color)) + "</div>" +
+      '<div class="candle__body"><h3>' + c.name + '</h3><div class="candle__coord mono">' + c.coord + "</div>" +
+      '<div class="candle__notes">' + c.notes.join(" · ") + "</div>" +
+      '<div class="candle__foot"><span class="candle__price mono">' + money(20) + "</span>" +
+      '<button class="btn btn--ghost btn--sm" data-stock="' + c.slug + '">Customise</button></div></div></article>'
+    )).join("");
+  }
+  function renderHoliday() {
+    $("#holidayGrid").innerHTML = HOLIDAY.map((h) => (
+      '<article class="candle"><div class="candle__art">' + jarHTML(h.hex, h.label, h.name + " label") +
+      '<span class="ph">Placeholder photo</span></div>' +
+      '<div class="candle__body"><h3>' + h.name + '</h3><div class="candle__coord mono">' + h.country.toUpperCase() + " · 8 OZ</div>" +
+      '<div class="candle__notes">' + h.notes.join(" · ") + "</div>" +
+      '<div class="candle__foot"><span class="candle__price mono">' + money(HOLIDAY_PRICE) + "</span>" +
+      '<button class="btn btn--ghost btn--sm" data-holiday="' + h.slug + '">Details</button></div></div></article>'
+    )).join("");
+  }
+
+  /* ----------------------------- Overlay plumbing ----------------------------- */
+  function openPanel(el) {
+    lastFocus = document.activeElement;
+    el.hidden = false;
+    void el.offsetWidth;
+    scrim.classList.add("open");
+    el.classList.add("open");
+    document.body.style.overflow = "hidden";
+    const f = el.querySelector("button, a, input, textarea, [tabindex]");
+    if (f) f.focus();
+    document.addEventListener("keydown", onKeydown);
+  }
+  function closePanels() {
+    scrim.classList.remove("open");
+    [sheet, cartEl].forEach((el) => {
+      el.classList.remove("open");
+      if (!el.hidden) setTimeout(() => { if (!el.classList.contains("open")) el.hidden = true; }, 320);
+    });
+    document.body.style.overflow = "";
+    document.removeEventListener("keydown", onKeydown);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function onKeydown(e) {
+    if (e.key === "Escape") closePanels();
+    if (e.key === "Tab") {
+      const panel = !sheet.hidden ? sheet : !cartEl.hidden ? cartEl : null;
+      if (!panel) return;
+      const nodes = $$('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])', panel).filter((n) => !n.disabled && n.offsetParent !== null);
+      if (!nodes.length) return;
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+  scrim.addEventListener("click", closePanels);
+  $$("[data-close]").forEach((b) => b.addEventListener("click", closePanels));
+
+  /* ----------------------------- Shared controls ----------------------------- */
+  function renderSwatches(host, current, onPick) {
+    host.innerHTML = COLORS.map((c) => (
+      '<button type="button" class="swatch" aria-pressed="' + (c.name === current) + '" data-color="' + escapeAttr(c.name) + '">' +
+      '<i style="background:' + c.hex + '"></i>' + c.name + "</button>"
+    )).join("");
+    $$("[data-color]", host).forEach((b) => b.addEventListener("click", () => onPick(b.dataset.color)));
+  }
+  function stepperHTML(q) {
+    return '<span class="stepper" data-stepper><button type="button" data-dec aria-label="Decrease">−</button>' +
+      '<span data-val>' + q + '</span><button type="button" data-inc aria-label="Increase">+</button></span>';
+  }
+  function wireStepper(root, onChange) {
+    const s = $("[data-stepper]", root);
+    if (!s) return;
+    let q = parseInt($("[data-val]", s).textContent, 10) || 1;
+    $("[data-dec]", s).addEventListener("click", () => { q = Math.max(1, q - 1); onChange(q); });
+    $("[data-inc]", s).addEventListener("click", () => { q = Math.min(99, q + 1); onChange(q); });
+  }
+
+  /* ----------------------------- Stock sheet ----------------------------- */
+  function openStock(slug) {
+    const c = STOCK.find((s) => s.slug === slug);
+    if (!c) return;
+    const state = { label: c.name, color: c.color, image: "", qty: 1 };
+    $("#sheetTitle").textContent = c.name;
+
+    function draw() {
+      $("#sheetBody").innerHTML =
+        '<div style="display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:start">' +
+          '<div style="background:var(--surface-2);border:1px solid var(--line);border-radius:12px;aspect-ratio:3/4;display:grid;place-items:center">' + vesselHTML(colorHex(state.color)) + "</div>" +
+          "<div>" +
+            '<p class="eyebrow">Stock · 12&nbsp;oz · ' + money(20) + "</p>" +
+            '<p class="muted" style="font-size:0.9rem;margin-top:6px">' + c.blurb + "</p>" +
+            '<p class="mono muted" style="font-size:0.72rem;margin-top:10px">' + c.coord + " &nbsp;·&nbsp; " + c.notes.join(" · ") + "</p>" +
+          "</div>" +
+        "</div>" +
+        '<hr style="border:0;border-top:1px solid var(--line);margin:18px 0" />' +
+        '<div class="field"><label class="lbl" for="f-label">Label name</label>' +
+          '<div class="hint">Keep it as “' + c.name + '” or make it a gift — a name, a date, an inside joke.</div>' +
+          '<input class="inp" id="f-label" maxlength="40" value="' + escapeAttr(state.label) + '" /></div>' +
+        '<div class="field"><span class="lbl">Wax colour</span><div class="swatches" id="f-color"></div></div>' +
+        '<div class="field"><label class="lbl" for="f-image">Label image <span class="muted" style="font-weight:400">(optional)</span></label>' +
+          '<div class="hint">Want your own artwork or photo on the label? Describe it — we email you to collect the file.</div>' +
+          '<textarea class="inp" id="f-image" placeholder="e.g. our photo from the Dingle cliffs">' + escapeHTML(state.image) + "</textarea></div>" +
+        '<div class="field" style="display:flex;align-items:center;gap:14px"><span class="lbl" style="margin:0">Quantity</span>' + stepperHTML(state.qty) + "</div>";
+
+      renderSwatches($("#f-color"), state.color, (name) => { state.color = name; draw(); });
+      wireStepper($("#sheetBody"), (q) => { state.qty = q; draw(); });
+      $("#f-label").addEventListener("input", (e) => { state.label = e.target.value; });
+      $("#f-image").addEventListener("input", (e) => { state.image = e.target.value; });
+
+      $("#sheetFoot").innerHTML = '<button class="btn btn--primary btn--block" id="f-add">Add to order — ' + money(20 * state.qty) + "</button>";
+      $("#f-add").addEventListener("click", () => {
+        cart.push({ id: uid(), kind: "stock", slug: c.slug, label: state.label.trim() || c.name, size: "12oz", color: state.color,
+          notes: c.notes.slice(), image: state.image.trim(), qty: state.qty, unit: 20 });
+        persist(); syncCount(); closePanels(); flashCart();
+      });
+    }
+    draw();
+    openPanel(sheet);
+  }
+
+  /* ----------------------------- Holiday sheet ----------------------------- */
+  function openHoliday(slug) {
+    const h = HOLIDAY.find((x) => x.slug === slug);
+    if (!h) return;
+    const state = { qty: 1 };
+    $("#sheetTitle").textContent = h.name;
+
+    function draw() {
+      $("#sheetBody").innerHTML =
+        '<img src="' + h.label + '" alt="' + escapeAttr(h.name + " label") + '" style="width:100%;border:1px solid var(--line);border-radius:8px;background:#fff" />' +
+        '<p class="eyebrow" style="margin-top:18px">Holiday around the world · ' + h.country + " · 8&nbsp;oz</p>" +
+        '<p style="margin-top:8px">' + escapeHTML(h.story) + "</p>" +
+        '<dl class="facts" style="margin-top:16px">' +
+          '<div><dt>Scent</dt><dd>' + h.notes.join(" · ") + "</dd></div>" +
+          '<div><dt>Size</dt><dd>8 oz jar</dd></div>' +
+          '<div><dt>Burn time</dt><dd><span class="mono">60+</span> hours</dd></div>' +
+          '<div><dt>Wax</dt><dd>Paraffin / soy blend</dd></div>' +
+        "</dl>" +
+        '<div class="field" style="display:flex;align-items:center;gap:14px;margin:18px 0 0"><span class="lbl" style="margin:0">Quantity</span>' + stepperHTML(state.qty) + "</div>";
+      wireStepper($("#sheetBody"), (q) => { state.qty = q; draw(); });
+      $("#sheetFoot").innerHTML = '<button class="btn btn--primary btn--block" id="f-hadd">Add to order — ' + money(HOLIDAY_PRICE * state.qty) + "</button>";
+      $("#f-hadd").addEventListener("click", () => {
+        cart.push({ id: uid(), kind: "holiday", slug: h.slug, label: h.name, size: "8oz", color: h.wax, hex: h.hex,
+          notes: h.notes.slice(), country: h.country, qty: state.qty, unit: HOLIDAY_PRICE });
+        persist(); syncCount(); closePanels(); flashCart();
+      });
+    }
+    draw();
+    openPanel(sheet);
+  }
+
+  /* ----------------------------- Custom builder sheet ----------------------------- */
+  function openCustom() {
+    const state = { scents: [], color: "Natural / Uncoloured", cid: "glass-tumbler", size: "12oz", label: "", note: "", qty: 1 };
+    $("#sheetTitle").textContent = "Build your own";
+    const effSize = () => (container(state.cid).sizes.includes(state.size) ? state.size : container(state.cid).sizes[0]);
+
+    function draw() {
+      const size = effSize();
+      const unit = customPrice(size, state.cid);
+
+      $("#sheetBody").innerHTML =
+        '<p class="eyebrow">Made to order · estimated price</p>' +
+        '<p class="muted" style="font-size:0.88rem;margin:6px 0 16px">Pick up to ' + MAX_SCENTS + " scents. We confirm scent balance, the final price and pick-up or delivery by email before pouring.</p>" +
+        '<div class="field"><span class="lbl">1 — Scents <span class="muted" style="font-weight:400">(' + state.scents.length + "/" + MAX_SCENTS + ')</span></span><div id="f-scents"></div></div>' +
+        '<div class="field"><span class="lbl">2 — Wax colour</span><div class="swatches" id="f-color"></div></div>' +
+        '<div class="field"><span class="lbl">3 — Container</span><div class="opt-row" id="f-cont"></div></div>' +
+        '<div class="field"><span class="lbl">4 — Size</span><div class="opt-row" id="f-size"></div></div>' +
+        '<div class="field"><label class="lbl" for="f-clabel">Label name <span class="muted" style="font-weight:400">(optional)</span></label>' +
+          '<input class="inp" id="f-clabel" maxlength="40" value="' + escapeAttr(state.label) + '" placeholder="e.g. Amalfi 2024" /></div>' +
+        '<div class="field"><label class="lbl" for="f-cnote">Anything else? <span class="muted" style="font-weight:400">(optional)</span></label>' +
+          '<textarea class="inp" id="f-cnote" placeholder="Scent intensity, the trip it is for, an event date, a label image to send…">' + escapeHTML(state.note) + "</textarea></div>" +
+        '<div class="field" style="display:flex;align-items:center;gap:14px"><span class="lbl" style="margin:0">Quantity</span>' + stepperHTML(state.qty) + "</div>" +
+        '<p class="hint">Ordering for an event? Try <a href="#/batches" data-closelink>custom batches</a>.</p>';
+
+      $("#f-scents").innerHTML = SCENTS.map(([fam, list]) => (
+        '<div class="chip-group"><span>' + fam + '</span><div class="chips">' +
+        list.map((s) => {
+          const on = state.scents.includes(s);
+          const dis = !on && state.scents.length >= MAX_SCENTS;
+          return '<button type="button" class="chip" aria-pressed="' + on + '"' + (dis ? " disabled" : "") + ' data-scent="' + s + '">' + s + "</button>";
+        }).join("") + "</div></div>"
+      )).join("");
+      $$("[data-scent]", $("#f-scents")).forEach((b) => b.addEventListener("click", () => {
+        const s = b.dataset.scent;
+        if (state.scents.includes(s)) state.scents = state.scents.filter((x) => x !== s);
+        else if (state.scents.length < MAX_SCENTS) state.scents.push(s);
+        draw();
+      }));
+
+      renderSwatches($("#f-color"), state.color, (name) => { state.color = name; draw(); });
+
+      $("#f-cont").innerHTML = CONTAINERS.map((c) => (
+        '<button type="button" class="opt" aria-pressed="' + (c.id === state.cid) + '" data-cont="' + c.id + '"><b>' + c.name +
+        (c.add ? ' <span class="mono muted" style="font-weight:400">+' + money(c.add) + "</span>" : "") + "</b><small>" + c.desc + " · " + c.sizes.join(" / ") + "</small></button>"
+      )).join("");
+      $$("[data-cont]", $("#f-cont")).forEach((b) => b.addEventListener("click", () => { state.cid = b.dataset.cont; draw(); }));
+
+      $("#f-size").innerHTML = ["8oz", "12oz"].map((s) => {
+        const allowed = container(state.cid).sizes.includes(s);
+        return '<button type="button" class="opt" aria-pressed="' + (size === s) + '"' + (allowed ? "" : " disabled") + ' data-size="' + s + '"><b>' + s + "</b><small>" + BURN[s] + " burn</small></button>";
+      }).join("");
+      $$("[data-size]", $("#f-size")).forEach((b) => b.addEventListener("click", () => { state.size = b.dataset.size; draw(); }));
+
+      wireStepper($("#sheetBody"), (q) => { state.qty = q; draw(); });
+      $("#f-clabel").addEventListener("input", (e) => { state.label = e.target.value; });
+      $("#f-cnote").addEventListener("input", (e) => { state.note = e.target.value; });
+      const link = $("[data-closelink]");
+      if (link) link.addEventListener("click", () => closePanels());
+
+      const can = state.scents.length > 0;
+      $("#sheetFoot").innerHTML =
+        (can ? "" : '<p class="hint" style="text-align:center;margin-bottom:8px">Pick at least one scent to continue.</p>') +
+        '<button class="btn btn--primary btn--block" id="f-cadd"' + (can ? "" : " disabled") + ">Add to order — " + money(unit * state.qty) + ' <span style="font-weight:400;opacity:0.75">est.</span></button>';
+      if (can) $("#f-cadd").addEventListener("click", () => {
+        cart.push({ id: uid(), kind: "custom", label: state.label.trim() || ("Custom — " + state.scents.join(" / ")),
+          scents: state.scents.slice(), color: state.color, cid: state.cid, size, note: state.note.trim(), qty: state.qty, unit, est: true });
+        persist(); syncCount(); closePanels(); flashCart();
+      });
+    }
+    draw();
+    openPanel(sheet);
+  }
+
+  /* ----------------------------- Cart ----------------------------- */
+  function kindLabel(i) { return i.kind === "stock" ? "Stock candle" : i.kind === "holiday" ? "Holiday candle" : "Custom candle"; }
+  function lineDesc(i) {
+    if (i.kind === "stock") return ["12 oz", i.color, i.notes.join(" · "), i.image ? "Label image: " + i.image : ""].filter(Boolean).join(" — ");
+    if (i.kind === "holiday") return ["8 oz", i.country, i.notes.join(" · ")].filter(Boolean).join(" — ");
+    return [i.size, container(i.cid).name, i.color, i.scents.join(" · "), i.note ? "Note: " + i.note : ""].filter(Boolean).join(" — ");
+  }
+
+  function renderCart() {
+    const body = $("#cartBody"), foot = $("#cartFoot");
+    if (!cart.length) {
+      body.innerHTML = '<div class="empty"><p>Your order is empty.</p><p style="font-size:0.85rem">Add a candle from the collection, or build a custom one.</p></div>';
+      foot.innerHTML = '<button class="btn btn--ghost btn--block" id="c-keep">Keep looking</button>';
+      $("#c-keep").addEventListener("click", closePanels);
+      return;
+    }
+    body.innerHTML =
+      cart.map((i) => (
+        '<div class="line"><div class="line__art"><i style="background:' + itemHex(i) + '"></i></div><div class="line__main">' +
+        '<div class="line__tag">' + kindLabel(i) + "</div><b>" + escapeHTML(i.label) + "</b>" +
+        '<div class="line__desc">' + escapeHTML(lineDesc(i)) + "</div>" +
+        '<div class="line__ctl"><span class="stepper" data-row="' + i.id + '"><button type="button" data-dec aria-label="Decrease">−</button>' +
+        '<span data-val>' + i.qty + '</span><button type="button" data-inc aria-label="Increase">+</button></span>' +
+        '<span class="mono" style="font-size:0.82rem">' + money(i.unit * i.qty) + (i.est ? " est." : "") + "</span>" +
+        '<button class="link-btn" data-remove="' + i.id + '">Remove</button></div></div></div>'
+      )).join("") +
+      '<div class="total-row"><span>Estimated total</span><span class="amt mono">' + money(cartTotal()) + "</span></div>" +
+      '<p class="hint">Final total is confirmed by email. Custom prices are estimates.</p>' +
+      '<hr style="border:0;border-top:1px solid var(--line);margin:16px 0" />' +
+      '<div class="field"><span class="lbl">Pick-up or delivery</span><div class="radio-row">' +
+        '<label><input type="radio" name="ful" value="pickup" checked /> Local pick-up</label>' +
+        '<label><input type="radio" name="ful" value="delivery" /> Local delivery</label></div>' +
+        '<textarea class="inp" id="c-addr" placeholder="Delivery address" style="margin-top:8px;display:none"></textarea></div>' +
+      '<div class="field"><label class="lbl" for="c-name">Name</label><input class="inp" id="c-name" /></div>' +
+      '<div class="field"><label class="lbl" for="c-email">Email</label><input class="inp" id="c-email" type="email" /></div>' +
+      '<div class="field"><label class="lbl" for="c-phone">Phone <span class="muted" style="font-weight:400">(optional)</span></label><input class="inp" id="c-phone" type="tel" /></div>' +
+      '<div class="field"><label class="lbl" for="c-notes">Order notes <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="inp" id="c-notes" placeholder="Timing, an event date, gift wrapping…"></textarea></div>' +
+      '<div id="c-out"></div>';
+
+    $$("[data-row]", body).forEach((s) => {
+      const id = s.dataset.row;
+      $("[data-dec]", s).addEventListener("click", () => changeQty(id, -1));
+      $("[data-inc]", s).addEventListener("click", () => changeQty(id, 1));
+    });
+    $$("[data-remove]", body).forEach((b) => b.addEventListener("click", () => { cart = cart.filter((x) => x.id !== b.dataset.remove); persist(); syncCount(); renderCart(); }));
+    $$('input[name="ful"]', body).forEach((r) => r.addEventListener("change", () => {
+      $("#c-addr").style.display = $('input[name="ful"]:checked').value === "delivery" ? "block" : "none";
+    }));
+
+    foot.innerHTML = '<button class="btn btn--primary btn--block" id="c-send">Compose order email</button>' +
+      '<button class="btn btn--ghost btn--block" id="c-copy" style="margin-top:8px">Copy order details</button>';
+    $("#c-send").addEventListener("click", sendOrder);
+    $("#c-copy").addEventListener("click", copyOrder);
+  }
+
+  function changeQty(id, d) {
+    const it = cart.find((x) => x.id === id);
+    if (!it) return;
+    it.qty = Math.max(1, Math.min(99, it.qty + d));
+    persist(); syncCount(); renderCart();
+  }
+
+  function orderText() {
+    const v = (s) => ($(s) && $(s).value.trim()) || "";
+    const ful = ($('input[name="ful"]:checked') && $('input[name="ful"]:checked').value) || "pickup";
+    const lines = ["SOAK UP THE WORLD — ORDER REQUEST", "", "Name:  " + (v("#c-name") || "—"), "Email: " + (v("#c-email") || "—"), "Phone: " + (v("#c-phone") || "—"), "",
+      "Fulfilment: " + (ful === "delivery" ? "LOCAL DELIVERY" : "LOCAL PICK-UP")];
+    if (ful === "delivery") lines.push("  Address: " + (v("#c-addr") || "—"));
+    lines.push("", "ITEMS");
+    cart.forEach((i) => {
+      lines.push("• " + i.qty + "x  " + i.label + "  (" + i.kind + ")  " + money(i.unit * i.qty) + (i.est ? " est." : ""));
+      lines.push("    " + lineDesc(i));
+    });
+    lines.push("", "Estimated total: " + money(cartTotal()));
+    if (v("#c-notes")) lines.push("", "Notes: " + v("#c-notes"));
+    lines.push("", "— Sent from the Soak Up the World site. Please reply to confirm the total and arrange " + (ful === "delivery" ? "delivery." : "a pick-up time."));
+    return lines.join("\n");
+  }
+
+  function validateOrder() {
+    const name = $("#c-name").value.trim(), email = $("#c-email").value.trim();
+    const ful = $('input[name="ful"]:checked').value, addr = $("#c-addr").value.trim();
+    if (!name || !email || email.indexOf("@") < 0) return "Add your name and a valid email first.";
+    if (ful === "delivery" && !addr) return "Add a delivery address, or switch to pick-up.";
+    return null;
+  }
+  function openMail(subject, body) {
+    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  function sendOrder() {
+    const err = validateOrder(), out = $("#c-out");
+    if (err) { out.innerHTML = '<p class="hint" style="color:var(--danger)">' + err + "</p>"; return; }
+    const body = orderText();
+    openMail("Candle order — " + $("#c-name").value.trim(), body);
+    out.innerHTML = '<div class="note-box">Your email app should open with the order below. If it did not, use <b>Copy order details</b> and email it to ' + EMAIL + '.</div>' +
+      '<pre class="order-summary" style="margin-top:10px">' + escapeHTML(body) + "</pre>";
+  }
+  function copyOrder() {
+    const body = orderText(), out = $("#c-out");
+    const show = (msg) => { out.innerHTML = (msg ? '<div class="note-box">' + msg + "</div>" : "") + '<pre class="order-summary" style="margin-top:10px">' + escapeHTML(body) + "</pre>"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(body).then(() => show("Copied. Paste it into an email to " + EMAIL + "."), () => show(""));
+    else show("");
+  }
+
+  /* ----------------------------- Email forms (batches, travel) ----------------------------- */
+  function wireForm(form, out, build) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const r = build();
+      if (r.error) { out.innerHTML = '<p class="err" role="alert">' + escapeHTML(r.error) + "</p>"; return; }
+      openMail(r.subject, r.body);
+      out.innerHTML = '<div class="note-box">Your email app should open with this message to ' + EMAIL + '. If it did not, copy it and send it to us directly.</div>' +
+        '<pre class="order-summary" style="margin-top:10px">' + escapeHTML(r.body) + '</pre>' +
+        '<button type="button" class="btn btn--ghost btn--sm" style="margin-top:10px" data-copy>Copy message</button>';
+      const cp = $("[data-copy]", out);
+      cp.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(r.body).then(() => { cp.textContent = "Copied"; });
+      });
+    });
+  }
+  const val = (id) => $("#" + id).value.trim();
+  const goodEmail = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
+
+  wireForm($("#batchForm"), $("#batchOut"), () => {
+    if (!val("b-name")) return { error: "Add your name so we know who to reply to." };
+    if (!goodEmail(val("b-email"))) return { error: "Add a valid email address so we can reply." };
+    if (!val("b-qty") || Number(val("b-qty")) < 1) return { error: "Tell us roughly how many candles you need." };
+    const lines = ["CUSTOM BATCH REQUEST", "",
+      "Name:      " + val("b-name"), "Email:     " + val("b-email"), "Phone:     " + (val("b-phone") || "—"), "",
+      "Occasion:  " + $("#b-occasion").value, "Event date: " + (val("b-date") || "—"), "Quantity:  " + val("b-qty"), "Container: " + $("#b-vessel").value, "",
+      "Scents & colors:", "  " + (val("b-scents") || "—"), "", "Label wording & artwork:", "  " + (val("b-label") || "—")];
+    if (val("b-notes")) lines.push("", "Notes:", "  " + val("b-notes"));
+    return { subject: "Custom batch request — " + val("b-name") + " (" + $("#b-occasion").value + ")", body: lines.join("\n") };
+  });
+
+  /* Destination combobox */
+  const chosen = [];
+  (function initTravel() {
+    const input = $("#t-dest"), list = $("#t-list"), chips = $("#t-chips");
+    let active = -1, opts = [];
+
+    $("#beenList").innerHTML = DESTS.map((d) => "<span>" + escapeHTML(d) + "</span>").join("");
+
+    function renderChips() {
+      chips.innerHTML = chosen.map((d, i) => '<span class="chip chip--tag">' + escapeHTML(d) +
+        '<button type="button" aria-label="Remove ' + escapeAttr(d) + '" data-rm="' + i + '">&times;</button></span>').join("");
+      $$("[data-rm]", chips).forEach((b) => b.addEventListener("click", () => { chosen.splice(Number(b.dataset.rm), 1); renderChips(); renderList(); }));
+    }
+    function renderList() {
+      const q = input.value.trim().toLowerCase();
+      opts = DESTS.filter((d) => !chosen.includes(d) && (!q || d.toLowerCase().includes(q))).map((d) => ({ v: d, custom: false }));
+      const typed = input.value.trim();
+      if (typed && !DESTS.some((d) => d.toLowerCase() === typed.toLowerCase()) && !chosen.some((d) => d.toLowerCase() === typed.toLowerCase())) {
+        opts.push({ v: typed, custom: true });
+      }
+      if (active >= opts.length) active = opts.length - 1;
+      list.innerHTML = opts.length
+        ? opts.map((o, i) => '<li role="option" id="t-opt-' + i + '" data-i="' + i + '" aria-selected="' + (i === active) + '">' +
+            (o.custom ? "Ask about “" + escapeHTML(o.v) + "”<small>Not on our list yet — we may still be able to help</small>" : escapeHTML(o.v)) + "</li>").join("")
+        : '<li class="none">Every place on our list is already added.</li>';
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      if (active >= 0) input.setAttribute("aria-activedescendant", "t-opt-" + active); else input.removeAttribute("aria-activedescendant");
+    }
+    function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
+    function pick(i) {
+      const o = opts[i];
+      if (!o) return;
+      chosen.push(o.v);
+      input.value = "";
+      active = -1;
+      renderChips();
+      renderList();
+      input.focus();
+    }
+
+    input.addEventListener("focus", renderList);
+    input.addEventListener("input", () => { active = -1; renderList(); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) renderList(); active = Math.min(opts.length - 1, active + 1); renderList(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); active = Math.max(0, active - 1); renderList(); }
+      else if (e.key === "Enter") { if (!list.hidden && opts.length) { e.preventDefault(); pick(active >= 0 ? active : 0); } }
+      else if (e.key === "Escape") { close(); }
+    });
+    list.addEventListener("mousedown", (e) => { const li = e.target.closest("[data-i]"); if (li) { e.preventDefault(); pick(Number(li.dataset.i)); } });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".combo")) close(); });
+
+    const picked = new Set();
+    $("#t-interests").innerHTML = INTERESTS.map((s) => '<button type="button" class="chip" aria-pressed="false" data-int="' + s + '">' + s + "</button>").join("");
+    $$("[data-int]").forEach((b) => b.addEventListener("click", () => {
+      const s = b.dataset.int;
+      if (picked.has(s)) picked.delete(s); else picked.add(s);
+      b.setAttribute("aria-pressed", picked.has(s));
+    }));
+
+    wireForm($("#travelForm"), $("#travelOut"), () => {
+      const typed = input.value.trim();
+      const dests = chosen.slice();
+      if (typed && !dests.includes(typed)) dests.push(typed);
+      if (!dests.length) return { error: "Tell us where you’re going — search for a place and pick it from the list." };
+      if (!val("t-name")) return { error: "Add your name so we know who to reply to." };
+      if (!goodEmail(val("t-email"))) return { error: "Add a valid email address so we can reply." };
+      const lines = ["TRAVEL ADVICE REQUEST", "", "Name:  " + val("t-name"), "Email: " + val("t-email"), "",
+        "Destination(s): " + dests.join("; "), "When:      " + (val("t-when") || "—"), "Travelers: " + (val("t-who") || "—"),
+        "Interests: " + (picked.size ? [...picked].join(", ") : "—"), "", "About the trip:", "  " + (val("t-notes") || "—")];
+      return { subject: "Travel advice — " + dests.join(" / "), body: lines.join("\n") };
+    });
+  })();
+
+  /* ----------------------------- Misc ----------------------------- */
+  function syncCount() {
+    const n = cartCount(), c = $("#cartCount");
+    c.textContent = n;
+    c.hidden = n === 0;
+  }
+  function flashCart() {
+    $("#openCart").animate([{ transform: "scale(1)" }, { transform: "scale(1.08)" }, { transform: "scale(1)" }], { duration: 320 });
+  }
+
+  /* ----------------------------- Wire up ----------------------------- */
+  renderGrid();
+  renderHoliday();
+  syncCount();
+  applyRoute();
+  $("#openCart").addEventListener("click", () => { renderCart(); openPanel(cartEl); });
+  $("#openCustom").addEventListener("click", openCustom);
+  $("#openCustomTop").addEventListener("click", openCustom);
+</script>

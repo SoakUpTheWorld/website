@@ -1,0 +1,7 @@
+# Netlify build settings. Netlify detects Next.js automatically; this just pins the build
+# command and a Node version new enough for Next 14. No "publish" folder is needed.
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
