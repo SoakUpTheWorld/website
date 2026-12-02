@@ -5,3 +5,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+  # Netlify's secrets scan fails a deploy if the VALUE of any environment variable appears
+  # in the site. ORDER_EMAIL is our public contact address (shown in the footer and on the
+  # About page), so it's safe to skip. Never add RESEND_API_KEY here — that one is a real secret.
+  SECRETS_SCAN_OMIT_KEYS = "ORDER_EMAIL"
