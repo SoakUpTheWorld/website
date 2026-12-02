@@ -30,10 +30,10 @@ Open `src/theme/theme.css` and change a hex code, e.g. `--color-primary: #d4af37
 (the gold). Every button, link, and accent updates. Each line has a comment saying what it controls.
 
 ### Changing a font
-Open `src/theme/fonts.ts`. Replace the font name in the `import` line and in the
-call below it with any [Google Font](https://fonts.google.com) (spaces become
-underscores: `Playfair Display` → `Playfair_Display`), and list the weights you
-want. Two fonts only: `display` (headings) and `body` (everything else).
+Open `src/theme/fonts.ts`. Replace the `family` name with any
+[Google Font](https://fonts.google.com), spelled exactly as it appears there
+(e.g. `Playfair Display`), and list the weights you want. Two fonts only:
+`display` (headings) and `body` (everything else).
 
 ### Changing a picture
 1. Copy the new image into `public/images/`.

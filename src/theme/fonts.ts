@@ -1,24 +1,27 @@
 /*
-  FONTS — the site uses exactly two fonts.
+  FONTS — the site uses exactly two fonts, both from Google Fonts.
 
-  To change a font: replace the font name in the import and the call below
-  (any family from https://fonts.google.com works — use underscores for spaces,
-  e.g. "Playfair_Display"), and list the weights you want.
+  To change a font: replace the "family" name with any font from
+  https://fonts.google.com (exactly as it's spelled there) and list the weights
+  you want to use. Save, and every page updates.
 
-  display = headings          body = everything else
+    display = headings        body = everything else
 */
-import { Libre_Caslon_Text, Hanken_Grotesk } from "next/font/google";
+export const fonts = {
+  display: { family: "Libre Caslon Text", weights: [400, 700], fallback: "Georgia, serif" },
+  body: { family: "Hanken Grotesk", weights: [400, 500, 600, 700], fallback: "ui-sans-serif, system-ui, sans-serif" },
+};
 
-export const displayFont = Libre_Caslon_Text({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
+/* ---- Below this line is plumbing; you shouldn't need to edit it. ---- */
 
-export const bodyFont = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
-  display: "swap",
-});
+const family = (f: { family: string; weights: number[] }) =>
+  `family=${encodeURIComponent(f.family).replace(/%20/g, "+")}:wght@${f.weights.join(";")}`;
+
+/** The Google Fonts stylesheet that loads both fonts. */
+export const fontStylesheetHref = `https://fonts.googleapis.com/css2?${family(fonts.display)}&${family(fonts.body)}&display=swap`;
+
+/** CSS variables the rest of the site reads (see tailwind.config.ts). */
+export const fontCssVariables = {
+  "--font-display": `"${fonts.display.family}", ${fonts.display.fallback}`,
+  "--font-body": `"${fonts.body.family}", ${fonts.body.fallback}`,
+} as Record<string, string>;
