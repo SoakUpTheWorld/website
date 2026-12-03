@@ -1,9 +1,10 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { feature } from "topojson-client";
 import { geoContains, geoMercator, geoPath } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { Topology } from "topojson-specification";
+// Imported (not read from disk) so the map data is bundled into the page's code and works on any host.
+import worldData from "world-atlas/countries-50m.json";
+import usData from "us-atlas/states-10m.json";
 import { travel, type Destination, type MapRegion } from "@/content/travel";
 
 /*
@@ -20,14 +21,14 @@ type Pin = Destination & { lat: number; lng: number };
 const W = 400;
 const H = 300;
 
-function load(file: string, object: string): Shape[] {
-  const topology = JSON.parse(readFileSync(path.join(process.cwd(), "node_modules", file), "utf8")) as Topology;
+function load(data: unknown, object: string): Shape[] {
+  const topology = data as Topology;
   const shapes = feature(topology, topology.objects[object]) as unknown as FeatureCollection<Geometry, { name?: string }>;
   return shapes.features;
 }
 
-const countries = load("world-atlas/countries-50m.json", "countries");
-const states = load("us-atlas/states-10m.json", "states");
+const countries = load(worldData, "countries");
+const states = load(usData, "states");
 
 const pins = travel.destinations.filter((d): d is Pin => d.lat != null && d.lng != null);
 const at = (p: Pin): [number, number] => [p.lng, p.lat];
