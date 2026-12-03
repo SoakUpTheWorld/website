@@ -6,8 +6,10 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
+import { itemKey } from "@/lib/items";
 import type { OrderItem } from "@/lib/types";
 
 const STORAGE_KEY = "sotw-order";
@@ -47,8 +49,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [items, hydrated]);
 
+  const lastAdd = useRef({ key: "", at: 0 });
+
   const add = useCallback((item: OrderItem) => {
-    setItems((prev) => [...prev, item]);
+    const key = itemKey(item);
+    const now = Date.now();
+    // A double-click or double-tap on the same button should only add the candle once.
+    if (lastAdd.current.key === key && now - lastAdd.current.at < 800) return;
+    lastAdd.current = { key, at: now };
+
+    setItems((prev) => {
+      // Same candle, set up the same way: raise the quantity instead of adding a second line.
+      const same = prev.find((it) => itemKey(it) === key);
+      if (!same) return [...prev, item];
+      return prev.map((it) => (it === same ? { ...it, quantity: Math.min(99, it.quantity + item.quantity) } : it));
+    });
   }, []);
 
   const updateQuantity = useCallback((id: string, quantity: number) => {

@@ -8,6 +8,7 @@ import { site } from "@/content/site";
 import { useCart } from "@/context/CartContext";
 import { money, newId } from "@/lib/format";
 import { StockArt } from "./CandleArt";
+import { AddedNote } from "./AddedNote";
 import { ColorSwatches } from "./ColorSwatches";
 import { QuantityStepper } from "./QuantityStepper";
 
@@ -37,7 +38,7 @@ export function StockCandleCustomizer({ candle }: { candle: StockCandle }) {
     if (goToOrder) router.push("/order");
     else {
       setAdded(true);
-      setTimeout(() => setAdded(false), 2500);
+      setTimeout(() => setAdded(false), 6000);
     }
   }
 
@@ -99,7 +100,7 @@ export function StockCandleCustomizer({ candle }: { candle: StockCandle }) {
           <button type="button" className="btn-outline" onClick={() => handleAdd(true)}>
             Add &amp; review order
           </button>
-          {added && <span className="text-sm text-tealight">Added ✓</span>}
+          {added && <AddedNote />}
         </div>
         <p className="mt-3 text-xs text-muted">
           Nothing is charged online. We confirm your order, total, and pickup or delivery by email.

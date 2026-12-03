@@ -31,7 +31,7 @@ export function TravelForm() {
       name: v("name"),
       email: v("email"),
       company: trap,
-      subject: `Travel advice — ${destinations.join(" / ")}`,
+      subject: `Itinerary request — ${destinations.join(" / ")}`,
       fields: [
         { label: "Destination(s)", value: destinations.join("; ") },
         { label: "When", value: v("when") },
@@ -56,7 +56,7 @@ export function TravelForm() {
         <div className="sm:col-span-2">
           <span className="label">Where are you going? *</span>
           <DestinationPicker
-            options={travel.destinations}
+            options={travel.destinations.map((d) => d.name)}
             value={destinations}
             onChange={setDestinations}
             placeholder={f.searchPlaceholder}

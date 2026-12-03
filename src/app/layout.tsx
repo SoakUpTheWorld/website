@@ -7,8 +7,8 @@ import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: { default: `${site.name} — Travel-inspired candles`, template: `%s · ${site.name}` },
-  description: site.tagline,
+  title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
+  description: site.metaDescription,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

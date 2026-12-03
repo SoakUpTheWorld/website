@@ -7,7 +7,7 @@ export const stockPrice = 20;
 export const collectionPage = {
   title: "Candles",
   intro:
-    "Every candle is hand-poured in a paraffin / soy blend. Stock candles are 12 oz and $20 — you can rename them, change the wax color, and send us your own label image.",
+    "Every candle is hand-poured in a paraffin / soy blend. You can rename them, change the wax color, and send us your own label image.",
   customBox: {
     title: "Something more personal",
     text: "Build a candle from scratch — your scents, your color, your container and size.",

@@ -8,7 +8,7 @@ export function generateStaticParams() {
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  return { title: getHolidayCandle(params.slug)?.name ?? "Holiday candle" };
+  return { title: getHolidayCandle(params.slug)?.name ?? "Seasonal candle" };
 }
 
 export default function HolidayCandlePage({ params }: { params: { slug: string } }) {

@@ -26,17 +26,12 @@ export function Footer() {
           <ul className="mt-2 space-y-1 text-muted">
             <li>{site.wax}</li>
             <li>{site.fulfillmentNote}</li>
-            <li>
-              <a href={`mailto:${site.email}`} className="hover:text-primary">
-                {site.email}
-              </a>
-            </li>
             <li>{site.domain}</li>
           </ul>
         </div>
       </div>
       <div className="border-t border-line px-4 py-4 text-center text-xs text-muted">
-        © {new Date().getFullYear()} {site.name}. {site.footerNote}
+        © {new Date().getFullYear()} {site.name}
       </div>
     </footer>
   );

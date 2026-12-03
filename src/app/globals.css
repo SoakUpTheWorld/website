@@ -4,6 +4,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Smooth scrolling for the "Shop…" buttons (skipped for people who prefer reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-text);

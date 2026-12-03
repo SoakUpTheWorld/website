@@ -18,6 +18,7 @@ import { site } from "@/content/site";
 import { useCart } from "@/context/CartContext";
 import { money, newId } from "@/lib/format";
 import { Vessel } from "./CandleArt";
+import { AddedNote } from "./AddedNote";
 import { ColorSwatches } from "./ColorSwatches";
 import { QuantityStepper } from "./QuantityStepper";
 
@@ -67,7 +68,7 @@ export function CustomCandleBuilder() {
     if (goToOrder) router.push("/order");
     else {
       setAdded(true);
-      setTimeout(() => setAdded(false), 2500);
+      setTimeout(() => setAdded(false), 6000);
     }
   }
 
@@ -205,7 +206,7 @@ export function CustomCandleBuilder() {
             Add &amp; review order
           </button>
           {!canAdd && <p className="mt-2 text-center text-xs text-muted">Pick at least one scent to continue.</p>}
-          {added && <p className="mt-2 text-center text-sm text-tealight">Added ✓</p>}
+          {added && <p className="mt-2 text-center"><AddedNote /></p>}
         </div>
       </aside>
     </div>

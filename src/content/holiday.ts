@@ -1,5 +1,5 @@
 /*
-  HOLIDAY AROUND THE WORLD — the 8 oz holiday candles.
+  HOLIDAYS AROUND THE WORLD — the 8 oz seasonal candles.
   (Label artwork and product photos are set in images.ts — use the same slug.)
 
   PRICE AND WAX COLORS ARE PLACEHOLDERS — confirm before launch.
@@ -8,7 +8,7 @@ export const holidayPrice = 16;
 
 export const holidayPage = {
   eyebrow: "Seasonal · 8 oz jars",
-  title: "Holiday Around the World",
+  title: "Holidays Around the World",
   intro:
     "Every winter, somewhere, someone is lighting something. These four 8 oz candles carry the scent of a holiday tradition from a different corner of Europe.",
   note: "Photos shown are placeholders until the real jars are photographed. The labels are the real labels. 8 oz · 60+ hours · paraffin / soy blend.",

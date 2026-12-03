@@ -3,7 +3,9 @@ import { stockPrice } from "@/content/candles";
 import { holidayPrice } from "@/content/holiday";
 import { customPrice } from "@/content/options";
 import { describeItem } from "@/lib/items";
+import { checkDelivery, cleanAddress } from "@/lib/delivery";
 import { notify } from "@/lib/email";
+import { site } from "@/content/site";
 import { money } from "@/lib/format";
 import type { OrderItem, OrderPayload } from "@/lib/types";
 
@@ -24,8 +26,8 @@ function validate(p: OrderPayload): string | null {
   if (p.items.some((i) => !Number.isFinite(i.quantity) || i.quantity < 1 || i.quantity > 100))
     return "Invalid quantity on an item.";
   if (!["pickup", "delivery"].includes(p.fulfillment?.method)) return "Choose pickup or delivery.";
-  if (p.fulfillment.method === "delivery" && !p.fulfillment.address?.trim())
-    return "A delivery address is required.";
+  if (p.fulfillment.method === "delivery" && !cleanAddress(p.fulfillment))
+    return "Please fill in the delivery street, city and state.";
   return null;
 }
 
@@ -40,6 +42,31 @@ export async function POST(request: Request) {
   const problem = validate(payload);
   if (problem) return NextResponse.json({ error: problem }, { status: 400 });
 
+  // Delivery: re-check the distance here, because the browser's answer can't be trusted.
+  let deliveryLine = "";
+  if (payload.fulfillment.method === "delivery") {
+    const addr = cleanAddress(payload.fulfillment)!;
+    const { radiusMiles, from } = site.delivery;
+    const check = await checkDelivery(addr);
+    if (check.status === "outside") {
+      return NextResponse.json(
+        { error: `That address is ${check.miles} miles from ${from}. We deliver within ${radiusMiles} miles — please choose pickup, or contact us.` },
+        { status: 400 },
+      );
+    }
+    if (check.status === "not_found") {
+      return NextResponse.json(
+        { error: "We couldn't find that address. Please check the street, city and ZIP code." },
+        { status: 400 },
+      );
+    }
+    const entered = `${addr.street}, ${addr.city}, ${addr.state} ${addr.zip}`.trim();
+    deliveryLine =
+      check.status === "ok"
+        ? `  ${entered}\n  Verified: ${check.miles} miles from ${from} (within our ${radiusMiles}-mile radius)`
+        : `  ${entered}\n  !! COULD NOT VERIFY THE DISTANCE (the address lookup was down) — please check it is within ${radiusMiles} miles of ${from} before confirming.`;
+  }
+
   const total = payload.items.reduce((sum, i) => sum + priceFor(i) * i.quantity, 0);
   const { customer, fulfillment, items, notes } = payload;
 
@@ -50,7 +77,7 @@ export async function POST(request: Request) {
     `Email: ${customer.email}`,
     `Phone: ${customer.phone || "—"}`,
     "",
-    fulfillment.method === "pickup" ? "Fulfillment: LOCAL PICKUP" : `Fulfillment: LOCAL DELIVERY\n  ${fulfillment.address}`,
+    fulfillment.method === "pickup" ? "Fulfillment: LOCAL PICKUP" : `Fulfillment: LOCAL DELIVERY\n${deliveryLine}`,
     "",
     "Items:",
     ...items.map((i) => `• ${i.quantity}× ${i.label} (${i.kind}) — ${money(priceFor(i) * i.quantity)}\n    ${describeItem(i)}`),

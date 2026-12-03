@@ -40,7 +40,9 @@ export type OrderItem =
       unitPrice: number;
     };
 
-export type Fulfillment = { method: "pickup" } | { method: "delivery"; address: string };
+export type Fulfillment =
+  | { method: "pickup" }
+  | { method: "delivery"; street: string; city: string; state: string; zip: string };
 
 export interface OrderPayload {
   customer: { name: string; email: string; phone: string };
@@ -50,9 +52,9 @@ export interface OrderPayload {
   total: number;
 }
 
-/* A message from the batch or travel form. */
+/* A message from the Custom batches, Travel advice or Contact form. */
 export interface ContactPayload {
-  type: "batch" | "travel";
+  type: "batch" | "travel" | "contact";
   name: string;
   email: string;
   subject: string;

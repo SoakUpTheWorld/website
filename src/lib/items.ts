@@ -8,7 +8,7 @@ export function itemHex(item: OrderItem): string {
 
 export function itemKindLabel(item: OrderItem): string {
   if (item.kind === "stock") return "Stock candle";
-  if (item.kind === "holiday") return "Holiday candle";
+  if (item.kind === "holiday") return "Seasonal candle";
   return "Custom candle";
 }
 
@@ -31,4 +31,14 @@ export function describeItem(item: OrderItem): string {
   ]
     .filter(Boolean)
     .join(" — ");
+}
+
+/**
+ * Two lines with the same key are the same candle, set up the same way —
+ * adding it again raises the quantity instead of creating a second line.
+ */
+export function itemKey(item: OrderItem): string {
+  if (item.kind === "stock") return ["stock", item.slug, item.label, item.color, item.size, item.imageNote].join("|");
+  if (item.kind === "holiday") return ["holiday", item.slug, item.size].join("|");
+  return ["custom", item.label, item.scents.join(","), item.color, item.containerId, item.size, item.note].join("|");
 }

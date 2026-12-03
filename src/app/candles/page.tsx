@@ -14,11 +14,13 @@ export default function CandlesPage() {
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {stockCandles.map((c) => <CandleCard key={c.slug} candle={c} />)}
       </div>
-      <div className="mt-10 rounded-2xl border border-dashed border-primary bg-surface p-6">
-        <h2 className="font-display text-xl">{collectionPage.customBox.title}</h2>
-        <p className="mt-2 max-w-xl text-sm text-muted">{collectionPage.customBox.text}</p>
-        <Link href="/candles/custom" className="btn-primary mt-4">{collectionPage.customBox.cta}</Link>
-      </div>
+      {site.features.customBuilder && (
+        <div className="mt-10 rounded-2xl border border-dashed border-primary bg-surface p-6">
+          <h2 className="font-display text-xl">{collectionPage.customBox.title}</h2>
+          <p className="mt-2 max-w-xl text-sm text-muted">{collectionPage.customBox.text}</p>
+          <Link href="/candles/custom" className="btn-primary mt-4">{collectionPage.customBox.cta}</Link>
+        </div>
+      )}
     </div>
   );
 }

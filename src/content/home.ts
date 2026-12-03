@@ -3,27 +3,30 @@ import { site } from "./site";
 /* HOME PAGE TEXT */
 export const home = {
   hero: {
-    eyebrow: "SOTW · Candles",
-    headline: "Bring the coastline home.",
-    lede: "Small-batch candles poured in a paraffin / soy blend and named for the headlands, islands and rain-soaked afternoons that stay with you.",
-    primaryCta: { label: "Shop the collection", href: "/candles" },
-    secondaryCta: { label: "Build a custom candle", href: "/candles/custom" },
+    eyebrow: "Soak Up The World",
+    headline: site.tagline, // change it in site.ts
+    lede: "Small-batch candles named for the headlands, islands and rain-soaked afternoons that allow you to revisit them or to finally visit them.",
+    // The first button is gold; the others are outlined. An href starting with # scrolls down this page.
+    ctas: [
+      { label: "Shop the Collection", href: "#collection" },
+      { label: "Shop Seasonal", href: "#seasonal" },
+      { label: "Ask about a trip", href: "/travel" },
+    ],
   },
 
-  // The four facts strip under the hero.
-  specs: [
-    { label: "Wax", value: site.wax },
-    { label: "8 oz burn", value: site.burnTime["8oz"] },
-    { label: "12 oz burn", value: site.burnTime["12oz"] },
-    { label: "Fulfilment", value: "Local pick-up & delivery only" },
-  ],
-
+  // Row 1. Every candle in src/content/candles.ts appears here (rows wrap as you add more).
   collection: {
     title: "The collection",
-    caption: "4 places · 12 oz · $20",
     hint: "Every stock candle can be renamed, poured in a different wax color, and carry your own label image — set that when you customize.",
   },
 
+  // Row 2. Every candle in src/content/holiday.ts appears here.
+  seasonal: {
+    title: "Holidays Around the World",
+    text: "Four candles, four traditions: a German Christmas market, a Swedish festival of lights, an Austrian cookie tin and Europe's first decorated tree.",
+  },
+
+  // "Build your own" section — only appears if site.features.customBuilder is true (see site.ts).
   custom: {
     eyebrow: "Made to order",
     title: "Build your own",
@@ -36,15 +39,9 @@ export const home = {
     cta: { label: "Start a custom candle", href: "/candles/custom" },
   },
 
-  // The three cards under "More from SOTW".
+  // The two cards under "More from SOTW".
   more: {
     title: "More from SOTW",
-    holiday: {
-      eyebrow: "8 oz · seasonal",
-      title: "Holiday Around the World",
-      text: "Four candles, four traditions: a German Christmas market, a Swedish festival of lights, an Austrian cookie tin and Europe's first decorated tree.",
-      cta: "See the holiday candles →",
-    },
     batches: {
       eyebrow: "Showers · weddings · favors",
       title: "Custom batches",
@@ -56,15 +53,15 @@ export const home = {
       title: "Travel advice",
       stat: "30+",
       statLabel: "countries visited",
-      text: "Heading somewhere we've been? Tell us where and we'll help you plan it.",
-      cta: "Ask us about a trip →",
+      text: "Heading somewhere we've been? Let us build your itinerary, day by day.",
+      cta: "Plan your trip →",
     },
   },
 
   story: {
     eyebrow: "Our story",
-    title: "Candles that remember the trip.",
-    text: "Soak Up the World started with a simple idea: the places that change you are usually the ones where you slowed down. We've been to more than 30 countries, and every candle is our attempt to bottle a little of one of them.",
+    title: "Candles that take you there.",
+    text: "Soak Up the World started with a simple idea: some places stay with you, and some you may never get to. We've been to more than 30 countries, and every candle is our attempt to bottle a little of one, so you can go back, or go for the first time.",
     cta: { label: "About us", href: "/about" },
   },
 };

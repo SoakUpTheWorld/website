@@ -1,6 +1,11 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { site } from "@/content/site";
+
+/*
+  Where messages go if ORDER_EMAIL isn't set on the host. This file only runs on the
+  server, so the address is never sent to visitors' browsers or shown anywhere on the site.
+*/
+const DEFAULT_RECIPIENT = "soakuptheworld@yahoo.com";
 
 type Result = { ok: true } | { ok: false; status: number; error: string };
 
@@ -21,7 +26,7 @@ export async function notify(opts: {
   kind: string;
 }): Promise<Result> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.ORDER_EMAIL || site.email;
+  const to = process.env.ORDER_EMAIL || DEFAULT_RECIPIENT;
   const from = process.env.ORDER_FROM_EMAIL || "onboarding@resend.dev";
 
   if (!apiKey) {
@@ -30,7 +35,7 @@ export async function notify(opts: {
       return {
         ok: false,
         status: 503,
-        error: `We couldn't send that just now. Please email us directly at ${site.email}.`,
+        error: "We couldn't send that just now. Please try again in a few minutes.",
       };
     }
     console.log(`\n===== ${opts.kind.toUpperCase()} (email not configured) =====\n${opts.subject}\n\n${opts.text}\n=====\n`);
@@ -61,11 +66,11 @@ export async function notify(opts: {
     });
     if (!res.ok) {
       console.error("Resend error:", res.status, await res.text());
-      return { ok: false, status: 502, error: `We couldn't send that just now. Please email us at ${site.email}.` };
+      return { ok: false, status: 502, error: "We couldn't send that just now. Please try again in a few minutes." };
     }
     return { ok: true };
   } catch (err) {
     console.error("Resend request failed:", err);
-    return { ok: false, status: 502, error: `We couldn't send that just now. Please email us at ${site.email}.` };
+    return { ok: false, status: 502, error: "We couldn't send that just now. Please try again in a few minutes." };
   }
 }

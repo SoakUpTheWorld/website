@@ -8,6 +8,7 @@ import { site } from "@/content/site";
 import { useCart } from "@/context/CartContext";
 import { money, newId } from "@/lib/format";
 import { HolidayArt } from "./CandleArt";
+import { AddedNote } from "./AddedNote";
 import { FactList } from "./FactList";
 import { Img } from "./Img";
 import { QuantityStepper } from "./QuantityStepper";
@@ -36,7 +37,7 @@ export function HolidayCandleDetail({ candle }: { candle: HolidayCandle }) {
     if (goToOrder) router.push("/order");
     else {
       setAdded(true);
-      setTimeout(() => setAdded(false), 2500);
+      setTimeout(() => setAdded(false), 6000);
     }
   }
 
@@ -50,7 +51,7 @@ export function HolidayCandleDetail({ candle }: { candle: HolidayCandle }) {
       </div>
 
       <div>
-        <p className="eyebrow">Holiday around the world · {candle.country}</p>
+        <p className="eyebrow">Holidays Around the World · {candle.country}</p>
         <h1 className="mt-2 font-display text-4xl">{candle.name}</h1>
         <p className="mt-3 text-muted">{candle.story}</p>
 
@@ -77,7 +78,7 @@ export function HolidayCandleDetail({ candle }: { candle: HolidayCandle }) {
           <button type="button" className="btn-outline" onClick={() => handleAdd(true)}>
             Add &amp; review order
           </button>
-          {added && <span className="text-sm text-tealight">Added ✓</span>}
+          {added && <AddedNote />}
         </div>
         <p className="mt-3 text-xs text-muted">
           Nothing is charged online. We confirm your order, total, and pickup or delivery by email.

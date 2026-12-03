@@ -12,12 +12,15 @@ export default function BatchesPage() {
     <div className="pb-8">
       <PageHead eyebrow={batches.eyebrow} title={batches.title} intro={batches.intro} />
 
-      <section className="mt-8 grid gap-4 md:grid-cols-[1fr_1.9fr]">
-        {[batchPhotos.single, batchPhotos.group].map((p) => (
-          <figure key={p.src} className="card flex flex-col overflow-hidden">
-            <Img pic={p} className="min-h-0 w-full flex-1 object-cover" />
-            <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">{p.caption}</figcaption>
-          </figure>
+      {/* Photos: one wide one on top, then a row of three. (Edit them in src/content/images.ts.) */}
+      <section className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
+        <div className="card col-span-3 overflow-hidden">
+          <Img pic={batchPhotos.group} className="aspect-[11/5] w-full object-cover" />
+        </div>
+        {batchPhotos.singles.map((p) => (
+          <div key={p.src} className="card overflow-hidden">
+            <Img pic={p} className="aspect-[5/6] w-full object-cover" />
+          </div>
         ))}
       </section>
 

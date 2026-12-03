@@ -4,7 +4,7 @@ import type { ContactPayload } from "@/lib/types";
 
 export const runtime = "nodejs";
 
-/* Receives the Custom batches and Travel advice forms and emails them to you. */
+/* Receives the Custom batches, Travel advice and Contact forms and emails them to you. */
 export async function POST(request: Request) {
   let p: ContactPayload;
   try {
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   // Spam trap: bots fill the hidden field, people don't. Pretend it worked.
   if (p.company) return NextResponse.json({ ok: true });
 
-  if (!["batch", "travel"].includes(p.type)) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  if (!["batch", "travel", "contact"].includes(p.type)) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   if (!p.name?.trim()) return NextResponse.json({ error: "Please add your name." }, { status: 400 });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email ?? "")) {
     return NextResponse.json({ error: "Please add a valid email address." }, { status: 400 });
@@ -26,8 +26,9 @@ export async function POST(request: Request) {
   }
 
   const clip = (s: unknown, n: number) => String(s ?? "").slice(0, n);
+  const heading = { batch: "CUSTOM BATCH REQUEST", travel: "ITINERARY REQUEST", contact: "MESSAGE FROM THE CONTACT FORM" }[p.type];
   const text = [
-    p.type === "batch" ? "CUSTOM BATCH REQUEST" : "TRAVEL ADVICE REQUEST",
+    heading,
     "",
     `Name:  ${clip(p.name, 120)}`,
     `Email: ${clip(p.email, 200)}`,
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
   ].join("\n");
 
   const result = await notify({
-    subject: clip(p.subject, 200) || (p.type === "batch" ? "Custom batch request" : "Travel advice request"),
+    subject: clip(p.subject, 200) || heading,
     text,
     replyTo: p.email,
     kind: p.type,

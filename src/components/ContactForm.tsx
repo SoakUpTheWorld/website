@@ -6,7 +6,7 @@ import type { ContactPayload } from "@/lib/types";
 type Status = "idle" | "sending" | "done" | "error";
 
 /*
-  Shared form shell for the Custom batches and Travel advice forms.
+  Shared form shell for the Custom batches, Travel advice and Contact forms.
   The page-specific form builds the payload and passes it to `send`.
 */
 export function useContactSubmit() {

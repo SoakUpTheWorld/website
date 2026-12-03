@@ -15,24 +15,42 @@
 export type Picture = { src: string; alt: string };
 
 /* ----- Logo: null = the simple compass mark. Set { src, alt } to use your own logo. ----- */
-export const logo: Picture | null = null;
+export const logo: Picture | null = {
+  src: "/images/LOGO-AVATAR.svg",
+  alt: "Soak Up the World logo",
+};
 
 /* ----- Custom batches page (the Mia Bella baby shower candles) ----- */
 export const batchPhotos = {
-  single: {
-    src: "/images/mia-1.jpg",
-    alt: "A purple Mia Bella candle in a glass jar with a silver lid and a white label showing an elephant holding a heart balloon",
-    caption: "Mia Bella — Sea Minerals & White Tea",
-  },
+  // The wide photo across the top of the page (also used on the home page).
   group: {
     src: "/images/mia-2.jpg",
     alt: "Three Mia Bella candles in jars, purple, lavender and cream, next to a rose-gold unscented tin",
-    caption:
-      "Baby shower favors for Mia: three scents, three colors, one rose-gold unscented tin — all with a custom label.",
-  },
+  } as Picture,
+  // The photos in the row underneath (they're cropped slightly taller than wide). Add or remove photos here.
+  singles: [
+    {
+      src: "/images/mia-1.jpg",
+      alt: "A purple Mia Bella candle in a glass jar with a silver lid and a white label showing an elephant holding a heart balloon",
+    },
+    {
+      src: "/images/mia-lavender.jpg",
+      alt: "A lavender Mia Bella candle in a glass jar with a label reading Lavender Driftwood",
+    },
+    {
+      src: "/images/mia-white.jpg",
+      alt: "A cream Mia Bella candle in a glass jar with a label reading Vanilla and Snickerdoodle",
+    },
+  ] as Picture[],
 };
 
-/* ----- Holiday candle LABELS (the printed label artwork), by candle slug ----- */
+/* ----- About page photo ----- */
+export const aboutPhoto: Picture = {
+  src: "/images/about-us.jpg",
+  alt: "The two of us smiling on a boat deck, with a fjord and steep green mountains behind us",
+};
+
+/* ----- Holidays Around the World: candle LABELS (the printed label artwork), by candle slug ----- */
 export const holidayLabels: Record<string, Picture> = {
   bratapfel: { src: "/images/label-bratapfel.png", alt: "Bratapfel at the Market label: Apple, Maple, Walnut, Fire" },
   "first-snowfall": { src: "/images/label-first-snowfall.png", alt: "First Snowfall label: Amber, Oakmoss, Nordic Night" },

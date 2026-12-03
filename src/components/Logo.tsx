@@ -8,7 +8,7 @@ export function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2.5">
       {logo ? (
-        <Img pic={logo} className="h-9 w-auto" />
+        <Img pic={logo} className="h-11 w-auto" />
       ) : (
         <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-primary text-primary">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">

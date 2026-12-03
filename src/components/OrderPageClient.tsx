@@ -6,10 +6,14 @@ import { site } from "@/content/site";
 import { useCart } from "@/context/CartContext";
 import { describeItem, itemHex, itemKindLabel } from "@/lib/items";
 import { money } from "@/lib/format";
+import type { DeliveryCheck } from "@/lib/delivery";
 import type { Fulfillment, OrderPayload } from "@/lib/types";
 import { QuantityStepper } from "./QuantityStepper";
 
 type Status = "idle" | "submitting" | "done" | "error";
+type CheckState = DeliveryCheck | { status: "idle" } | { status: "checking" };
+
+const { radiusMiles, from: deliveryFrom } = site.delivery;
 
 export function OrderPageClient() {
   const { items, total, updateQuantity, remove, clear } = useCart();
@@ -18,22 +22,66 @@ export function OrderPageClient() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [method, setMethod] = useState<"pickup" | "delivery">("pickup");
-  const [address, setAddress] = useState("");
+  const [street, setStreet] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("CO");
+  const [zip, setZip] = useState("");
+  const [check, setCheck] = useState<CheckState>({ status: "idle" });
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
+  const addressFilled = street.trim() && city.trim() && state.trim();
+  const tooFar = check.status === "outside" || check.status === "not_found";
+
   const canSubmit =
-    items.length > 0 && name.trim() && email.trim() && (method === "pickup" || address.trim()) && status !== "submitting";
+    items.length > 0 &&
+    name.trim() &&
+    email.trim() &&
+    (method === "pickup" || (addressFilled && !tooFar)) &&
+    status !== "submitting" &&
+    check.status !== "checking";
+
+  // Any change to the address clears the previous distance result.
+  const editAddress = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    set(e.target.value);
+    setCheck({ status: "idle" });
+  };
+
+  /** Asks the server how far the address is from Lafayette. */
+  async function runCheck(): Promise<DeliveryCheck> {
+    setCheck({ status: "checking" });
+    let result: DeliveryCheck;
+    try {
+      const res = await fetch("/api/delivery-check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ street, city, state, zip }),
+      });
+      result = res.ok ? ((await res.json()) as DeliveryCheck) : { status: "unavailable" };
+    } catch {
+      result = { status: "unavailable" };
+    }
+    setCheck(result);
+    return result;
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!canSubmit) return;
-    setStatus("submitting");
     setErrorMsg("");
 
+    // Delivery: make sure the address has been checked before we send the order.
+    if (method === "delivery") {
+      const result = check.status === "idle" ? await runCheck() : check;
+      if (result.status === "outside" || result.status === "not_found") return;
+    }
+    setStatus("submitting");
+
     const fulfillment: Fulfillment =
-      method === "pickup" ? { method: "pickup" } : { method: "delivery", address: address.trim() };
+      method === "pickup"
+        ? { method: "pickup" }
+        : { method: "delivery", street: street.trim(), city: city.trim(), state: state.trim().toUpperCase(), zip: zip.trim() };
     const payload: OrderPayload = {
       customer: { name: name.trim(), email: email.trim(), phone: phone.trim() },
       fulfillment,
@@ -68,7 +116,7 @@ export function OrderPageClient() {
           Thanks, {name.split(" ")[0]}. We&apos;ll email {email} to confirm the details, the total, and{" "}
           {method === "pickup" ? "a pickup time" : "delivery"}. Nothing has been charged.
         </p>
-        <Link href="/candles" className="btn-primary mt-6">Back to the candles</Link>
+        <Link href="/#collection" className="btn-primary mt-6">Back to the candles</Link>
       </div>
     );
   }
@@ -77,10 +125,12 @@ export function OrderPageClient() {
     return (
       <div className="py-20 text-center">
         <h1 className="font-display text-4xl">Your order is empty</h1>
-        <p className="mx-auto mt-3 max-w-md text-muted">Add a candle or build a custom one to get started.</p>
+        <p className="mx-auto mt-3 max-w-md text-muted">
+          {site.features.customBuilder ? "Add a candle or build a custom one to get started." : "Add a candle to get started."}
+        </p>
         <div className="mt-6 flex justify-center gap-3">
-          <Link href="/candles" className="btn-primary">Shop candles</Link>
-          <Link href="/candles/custom" className="btn-outline">Build custom</Link>
+          <Link href="/#collection" className="btn-primary">Shop candles</Link>
+          {site.features.customBuilder && <Link href="/candles/custom" className="btn-outline">Build custom</Link>}
         </div>
       </div>
     );
@@ -144,9 +194,36 @@ export function OrderPageClient() {
               ))}
             </div>
             {method === "delivery" && (
-              <label className="mt-3 block"><span className="label">Delivery address *</span>
-                <textarea className="field" rows={2} value={address} onChange={(e) => setAddress(e.target.value)} required />
-              </label>
+              <div className="mt-4">
+                <p className="text-sm">
+                  We deliver within <b>{radiusMiles} miles of {deliveryFrom}</b>. Enter your address and we&apos;ll check that it&apos;s in range.
+                </p>
+                <div className="mt-3 grid gap-4 sm:grid-cols-6">
+                  <label className="block sm:col-span-6"><span className="label">Street address *</span>
+                    <input className="field" autoComplete="address-line1" value={street} onChange={editAddress(setStreet)} required />
+                  </label>
+                  <label className="block sm:col-span-3"><span className="label">City *</span>
+                    <input className="field" autoComplete="address-level2" value={city} onChange={editAddress(setCity)} required />
+                  </label>
+                  <label className="block sm:col-span-1"><span className="label">State *</span>
+                    <input className="field uppercase" maxLength={2} autoComplete="address-level1" value={state} onChange={editAddress(setState)} required />
+                  </label>
+                  <label className="block sm:col-span-2"><span className="label">ZIP code</span>
+                    <input className="field" inputMode="numeric" autoComplete="postal-code" value={zip} onChange={editAddress(setZip)} />
+                  </label>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    className="btn-outline btn-sm"
+                    disabled={!addressFilled || check.status === "checking"}
+                    onClick={runCheck}
+                  >
+                    {check.status === "checking" ? "Checking…" : "Check my address"}
+                  </button>
+                </div>
+                <DeliveryResult check={check} />
+              </div>
             )}
           </fieldset>
 
@@ -184,6 +261,33 @@ export function OrderPageClient() {
           <p className="mt-2 text-xs text-muted">Final total confirmed by email. Custom prices are estimates.</p>
         </div>
       </aside>
+    </div>
+  );
+}
+
+/* What we tell the customer after checking their address. */
+function DeliveryResult({ check }: { check: CheckState }) {
+  if (check.status === "idle" || check.status === "checking") return <div aria-live="polite" />;
+
+  const text = {
+    ok: `✓ That address is ${"miles" in check ? check.miles : ""} miles from ${deliveryFrom}, so we can deliver there.`,
+    outside: `That address is ${"miles" in check ? check.miles : ""} miles from ${deliveryFrom}. We only deliver within ${radiusMiles} miles, so please choose Local pickup instead.`,
+    not_found: "We couldn't find that address. Please check the street, city and ZIP code.",
+    unavailable: "We couldn't check the distance just now. You can still send your request — we'll confirm the address by email.",
+  }[check.status];
+
+  const bad = check.status === "outside" || check.status === "not_found";
+  return (
+    <div aria-live="polite">
+      <p role={bad ? "alert" : "status"} className={`mt-3 text-sm ${bad ? "text-danger" : "text-tealight"}`}>
+        {text}
+        {check.status === "outside" && (
+          <>
+            {" "}Questions about delivery?{" "}
+            <Link href="/contact" className="underline">Contact us</Link>.
+          </>
+        )}
+      </p>
     </div>
   );
 }
