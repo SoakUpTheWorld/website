@@ -4,9 +4,11 @@ export const travel = {
   title: "Travel advice",
   intro:
     "We've been to more than 30 countries, and building the itinerary is our favorite part of any trip. Tell us where you're headed and we'll design a day-by-day plan around how you like to travel.",
-  // A short, honest note that this is a paid service (no prices are listed on the site).
-  pricingNote:
-    "Itinerary planning is a paid service. Send us your trip details and we'll reply with how it works and a quote. Nothing is booked or charged until we agree on it together.",
+  // The "we're new" note near the top of the page. Delete this block (or set it to null) to remove it.
+  newNotice: {
+    label: "We're new",
+    text: "Travel advice is brand new and still growing. We're adding more places and details as we go, and we'd love to hear where you're headed.",
+  } as { label: string; text: string } | null,
 
   placesTitle: "Places we've been",
   placesText:
@@ -64,7 +66,7 @@ export const travel = {
   form: {
     title: "Tell us about your trip",
     submit: "Request an itinerary",
-    success: "Thank you! Your request is on its way — we'll reply by email with how it works and a quote.",
+    success: "Thank you! Your request is on its way — we'll reply by email soon.",
     searchPlaceholder: "Search a country or city",
     notesPlaceholder: "What you've already booked, what you're unsure about, what a perfect day looks like",
   },

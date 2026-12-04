@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { travel } from "@/content/travel";
+import { NewNotice } from "@/components/NewNotice";
 import { PageHead } from "@/components/PageHead";
 import { TravelForm } from "@/components/TravelForm";
 import { TravelMap } from "@/components/TravelMap";
@@ -10,7 +11,11 @@ export default function TravelPage() {
   return (
     <div className="pb-8">
       <PageHead eyebrow={travel.eyebrow} title={travel.title} intro={travel.intro} />
-      <p className="mt-2 max-w-2xl rounded-xl border border-primary/60 bg-surface px-4 py-3 text-sm">{travel.pricingNote}</p>
+      {travel.newNotice && (
+        <div className="mt-2 max-w-2xl">
+          <NewNotice {...travel.newNotice} />
+        </div>
+      )}
 
       <section className="mt-12">
         <h2 className="font-display text-3xl">{travel.placesTitle}</h2>

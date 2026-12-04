@@ -7,11 +7,30 @@ export const home = {
     headline: site.tagline, // change it in site.ts
     lede: "Small-batch candles named for the headlands, islands and rain-soaked afternoons that allow you to revisit them or to finally visit them.",
     // The first button is gold; the others are outlined. An href starting with # scrolls down this page.
-    ctas: [
-      { label: "Shop the Collection", href: "#collection" },
-      { label: "Shop Seasonal", href: "#seasonal" },
-      { label: "Ask about a trip", href: "/travel" },
+    // For now the only button leads to custom orders. To bring the others back, add these lines:
+    //   { label: "Shop the Collection", href: "#collection" },
+    //   { label: "Shop Seasonal", href: "#seasonal" },
+    //   { label: "Ask about a trip", href: "/travel" },
+    ctas: [{ label: "Start a custom order", href: "/batches" }],
+  },
+
+  // The "we're new" note at the top of the page. Delete this block (or set it to null) to remove it.
+  newNotice: {
+    label: "We're new",
+    text: "Soak Up the World just opened and we're still building out the site. More candles, destinations and features are on the way — thanks for being here at the start.",
+  } as { label: string; text: string } | null,
+
+  // The highlighted section right under the hero.
+  batches: {
+    eyebrow: "Custom candle orders",
+    title: "Candles made for your occasion",
+    text: "Planning a baby shower, wedding, bachelorette or birthday? We pour a batch with your name, your scents and your colors, so the favor feels like it belongs to the day.",
+    points: [
+      "Your label wording, scents and colors",
+      "8 oz glass jars or 8 oz tins",
+      `Local pick-up, or delivery within ${site.delivery.radiusMiles} miles of ${site.delivery.from}`,
     ],
+    cta: { label: "Start a custom order", href: "/batches" },
   },
 
   // Row 1. Every candle in src/content/candles.ts appears here (rows wrap as you add more).
@@ -39,15 +58,9 @@ export const home = {
     cta: { label: "Start a custom candle", href: "/candles/custom" },
   },
 
-  // The two cards under "More from SOTW".
+  // The card under "More from SOTW".
   more: {
     title: "More from SOTW",
-    batches: {
-      eyebrow: "Showers · weddings · favors",
-      title: "Custom batches",
-      text: "Your name, your scents, your colors — poured in a batch for the day you're planning.",
-      cta: "Plan a batch →",
-    },
     travel: {
       eyebrow: "Itineraries",
       title: "Travel advice",
