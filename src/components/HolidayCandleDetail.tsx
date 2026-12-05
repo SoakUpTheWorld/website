@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { holidayPrice, type HolidayCandle } from "@/content/holiday";
+import { holidayDeal, holidayPrice, holidayTotal, type HolidayCandle } from "@/content/holiday";
 import { holidayLabels } from "@/content/images";
 import { site } from "@/content/site";
 import { useCart } from "@/context/CartContext";
@@ -66,14 +66,19 @@ export function HolidayCandleDetail({ candle }: { candle: HolidayCandle }) {
           />
         </div>
 
-        <div className="mt-6 flex items-center gap-4">
+        <p className="mt-6 text-sm">
+          <b>{money(holidayPrice)}</b> each · <b>{holidayDeal.quantity} for {money(holidayDeal.price)}</b>
+          <span className="text-muted"> — mix and match any seasonal candles</span>
+        </p>
+
+        <div className="mt-4 flex items-center gap-4">
           <span className="label !mb-0">Quantity</span>
           <QuantityStepper value={quantity} onChange={setQuantity} />
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <button type="button" className="btn-primary" onClick={() => handleAdd(false)}>
-            Add to order — {money(holidayPrice * quantity)}
+            Add to order — {money(holidayTotal(quantity))}
           </button>
           <button type="button" className="btn-outline" onClick={() => handleAdd(true)}>
             Add &amp; review order

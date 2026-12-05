@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { itemKey } from "@/lib/items";
+import { itemKey, orderTotal } from "@/lib/items";
 import type { OrderItem } from "@/lib/types";
 
 const STORAGE_KEY = "sotw-order";
@@ -80,16 +80,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const clear = useCallback(() => setItems([]), []);
 
-  const { count, total } = useMemo(() => {
-    return items.reduce(
-      (acc, it) => {
-        acc.count += it.quantity;
-        acc.total += it.quantity * it.unitPrice;
-        return acc;
-      },
-      { count: 0, total: 0 },
-    );
-  }, [items]);
+  const { count, total } = useMemo(
+    () => ({ count: items.reduce((n, it) => n + it.quantity, 0), total: orderTotal(items) }),
+    [items],
+  );
 
   const value: CartValue = {
     items,

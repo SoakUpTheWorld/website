@@ -2,16 +2,25 @@
   HOLIDAYS AROUND THE WORLD — the 8 oz seasonal candles.
   (Label artwork and product photos are set in images.ts — use the same slug.)
 
-  PRICE AND WAX COLORS ARE PLACEHOLDERS — confirm before launch.
+  WAX COLORS ARE STILL PLACEHOLDERS — confirm before launch.
 */
-export const holidayPrice = 16;
+export const holidayPrice = 14; // each
+
+// A multi-buy deal: any "quantity" seasonal candles together cost "price" (mix and match).
+export const holidayDeal = { quantity: 2, price: 25 };
+
+/** What n seasonal candles cost with the deal applied. */
+export function holidayTotal(n: number): number {
+  const bundles = Math.floor(n / holidayDeal.quantity);
+  return bundles * holidayDeal.price + (n % holidayDeal.quantity) * holidayPrice;
+}
 
 export const holidayPage = {
   eyebrow: "Seasonal · 8 oz jars",
   title: "Holidays Around the World",
   intro:
     "Every winter, somewhere, someone is lighting something. These four 8 oz candles carry the scent of a holiday tradition from a different corner of Europe.",
-  note: "Photos shown are placeholders until the real jars are photographed. The labels are the real labels. 8 oz · 60+ hours · paraffin / soy blend.",
+  note: "8 oz · 60+ hours · paraffin / soy blend.",
 };
 
 export type HolidayCandle = {

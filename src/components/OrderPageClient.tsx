@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { useCart } from "@/context/CartContext";
-import { describeItem, itemHex, itemKindLabel } from "@/lib/items";
+import { holidayDeal, holidayPrice } from "@/content/holiday";
+import { describeItem, itemHex, itemKindLabel, seasonalCount, seasonalDiscount, unitPriceOf } from "@/lib/items";
 import { money } from "@/lib/format";
 import type { DeliveryCheck } from "@/lib/delivery";
 import type { Fulfillment, OrderPayload } from "@/lib/types";
@@ -31,6 +32,8 @@ export function OrderPageClient() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
+  const discount = seasonalDiscount(items);
+  const seasonal = seasonalCount(items);
   const addressFilled = street.trim() && city.trim() && state.trim();
   const tooFar = check.status === "outside" || check.status === "not_found";
 
@@ -154,7 +157,7 @@ export function OrderPageClient() {
                     <p className="font-semibold">{item.label}</p>
                     <p className="text-xs uppercase tracking-widest text-primary">{itemKindLabel(item)}</p>
                   </div>
-                  <p className="text-sm tabular-nums">{money(item.unitPrice)} ea</p>
+                  <p className="text-sm tabular-nums">{money(unitPriceOf(item))} ea</p>
                 </div>
                 <p className="mt-1 text-sm text-muted">{describeItem(item)}</p>
                 <div className="mt-3 flex items-center gap-4">
@@ -250,10 +253,21 @@ export function OrderPageClient() {
             {items.map((item) => (
               <div key={item.id} className="flex justify-between gap-3">
                 <dt className="text-muted">{item.label} × {item.quantity}</dt>
-                <dd className="tabular-nums">{money(item.unitPrice * item.quantity)}</dd>
+                <dd className="tabular-nums">{money(unitPriceOf(item) * item.quantity)}</dd>
               </div>
             ))}
+            {discount > 0 && (
+              <div className="flex justify-between gap-3 text-tealight">
+                <dt>Seasonal deal ({holidayDeal.quantity} for {money(holidayDeal.price)})</dt>
+                <dd className="tabular-nums">−{money(discount)}</dd>
+              </div>
+            )}
           </dl>
+          {seasonal % holidayDeal.quantity !== 0 && (
+            <p className="mt-3 text-xs text-tealight">
+              Add {holidayDeal.quantity - (seasonal % holidayDeal.quantity)} more seasonal candle to get {holidayDeal.quantity} for {money(holidayDeal.price)} (mix and match).
+            </p>
+          )}
           <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
             <span className="text-sm font-semibold">Estimated total</span>
             <span className="font-display text-xl">{money(total)}</span>

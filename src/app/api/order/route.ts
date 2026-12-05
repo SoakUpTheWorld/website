@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { stockPrice } from "@/content/candles";
-import { holidayPrice } from "@/content/holiday";
+import { holidayDeal, holidayPrice } from "@/content/holiday";
 import { customPrice } from "@/content/options";
-import { describeItem } from "@/lib/items";
+import { describeItem, seasonalDiscount } from "@/lib/items";
 import { checkDelivery, cleanAddress } from "@/lib/delivery";
 import { notify } from "@/lib/email";
 import { site } from "@/content/site";
@@ -67,7 +67,8 @@ export async function POST(request: Request) {
         : `  ${entered}\n  !! COULD NOT VERIFY THE DISTANCE (the address lookup was down) — please check it is within ${radiusMiles} miles of ${from} before confirming.`;
   }
 
-  const total = payload.items.reduce((sum, i) => sum + priceFor(i) * i.quantity, 0);
+  const discount = seasonalDiscount(payload.items);
+  const total = payload.items.reduce((sum, i) => sum + priceFor(i) * i.quantity, 0) - discount;
   const { customer, fulfillment, items, notes } = payload;
 
   const text = [
@@ -82,6 +83,7 @@ export async function POST(request: Request) {
     "Items:",
     ...items.map((i) => `• ${i.quantity}× ${i.label} (${i.kind}) — ${money(priceFor(i) * i.quantity)}\n    ${describeItem(i)}`),
     "",
+    ...(discount > 0 ? [`Seasonal deal (${holidayDeal.quantity} for ${money(holidayDeal.price)}): -${money(discount)}`] : []),
     `Estimated total: ${money(total)}`,
     notes ? `\nOrder notes:\n  ${notes}` : "",
     "",
