@@ -37,6 +37,8 @@ export function Jar({ hex, slug }: { hex: string; slug: string }) {
 }
 
 const frame = "relative grid aspect-square w-full place-items-center overflow-hidden bg-inset";
+// The seasonal photos are portraits (4:5), so the frame matches and the whole jar shows.
+const photoFrame = "relative grid aspect-[4/5] w-full place-items-center overflow-hidden bg-inset";
 
 export function StockArt({ slug, hex }: { slug: string; hex: string }) {
   const photo = stockPhotos[slug];
@@ -50,7 +52,7 @@ export function StockArt({ slug, hex }: { slug: string; hex: string }) {
 export function HolidayArt({ slug, hex }: { slug: string; hex: string }) {
   const photo = holidayPhotos[slug];
   return (
-    <div className={frame}>
+    <div className={photo ? photoFrame : frame}>
       {photo ? (
         <Img pic={photo} className="h-full w-full object-cover" />
       ) : (
